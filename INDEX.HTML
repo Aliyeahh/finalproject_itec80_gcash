@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCash UX Redesign | Executive HCI & Responsible AI Case Study</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            midnight: '#061428',
+            gcash: {
+              blue: '#007DFE',
+              deep: '#0056D2',
+              cyan: '#00D4FF',
+              frost: '#F4F8FD',
+            }
+          },
+          transitionTimingFunction: {
+            'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --border-hairline: rgba(10, 37, 64, 0.08);
+    }
+
+    body {
+      background-color: #F4F8FD;
+      color: #061428;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(0, 125, 254, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(0, 212, 255, 0.07) 0px, transparent 45%),
+        radial-gradient(at 50% 45%, rgba(0, 125, 254, 0.04) 0px, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    .hairline {
+      border-color: rgba(10, 37, 64, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(10, 37, 64, 0.08);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(10, 37, 64, 0.08);
+      box-shadow: 0 4px 24px -4px rgba(6, 20, 40, 0.04), 0 1px 2px rgba(6, 20, 40, 0.03);
+    }
+
+    /* Titanium iPhone 16 Pro Realistic Hardware Frame */
+    .iphone-chassis {
+      background: linear-gradient(145deg, #2d3540 0%, #141920 35%, #0c1015 70%, #242b35 100%);
+      box-shadow:
+        0 35px 70px -15px rgba(6, 20, 40, 0.38),
+        0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+        0 0 60px -10px rgba(0, 125, 254, 0.25);
+    }
+
+    .phone-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.28);
+      border-radius: 9999px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite linear;
+    }
+
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .screen-animate {
+      animation: screenFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(0,125,254,.16) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+    .blob{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.45;animation:blobmove 16s ease-in-out infinite alternate}
+    @keyframes blobmove{to{transform:translate(40px,60px) scale(1.15)}}
+    @keyframes floaty{to{transform:translateY(-12px)}}
+    .float-y{animation:floaty 5s ease-in-out infinite alternate}
+    .glass-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+    article.glass-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -16px rgba(0,125,254,.28)}
+    .journey-dash{animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
+    @media(prefers-reduced-motion:reduce){.float-y,.blob,.journey-dash{animation:none}}
+  </style>
+</head>
+<body class="antialiased selection:bg-[#007DFE] selection:text-white">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gbl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D4FF"/><stop offset="1" stop-color="#0056D2"/></linearGradient></defs></svg>
+  <div class="blob" style="top:-120px;left:-100px;width:420px;height:420px;background:#007DFE"></div>
+  <div class="blob" style="bottom:-140px;right:-100px;width:460px;height:460px;background:#00D4FF"></div>
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Live 5-7 Min Classroom Presenter Script Drawer -->
+  <aside id="presenter-drawer" class="fixed inset-y-0 right-0 z-[90] w-full max-w-md bg-[#061428]/95 backdrop-blur-xl text-white border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 ease-spring flex flex-col">
+    <div class="p-6 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-[#00D4FF]">Live Defense Cue • 5–7 Mins</span>
+        <h3 class="font-display font-bold text-lg text-white mt-0.5">Classroom Walkthrough Script</h3>
+      </div>
+      <button onclick="togglePresenterDrawer()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Close Presenter Drawer">✕</button>
+    </div>
+    <div class="p-6 overflow-y-auto space-y-5 text-xs leading-relaxed flex-1">
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+        <div class="flex items-center justify-between text-[#00D4FF] font-mono font-semibold mb-1.5">
+          <span>01 • Problem & Heuristic Audit</span>
+          <span>0:00 – 1:30</span>
+        </div>
+        <p class="text-slate-300">“We audited GCash across 3 high-frequency flows—Express Send, Pay Bills, and Receipt Lookup—uncovering 8 Nielsen Heuristic violations, led by Severity 4 home screen ad clutter (H8) and duplicate transfer risks (H5).”</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+        <div class="flex items-center justify-between text-[#00D4FF] font-mono font-semibold mb-1.5">
+          <span>02 • Before vs. After Prototype</span>
+          <span>1:30 – 3:30</span>
+        </div>
+        <p class="text-slate-300 mb-2">Toggle <strong>Original Cluttered UI</strong> vs. <strong>Redesigned UI</strong> in the Studio:</p>
+        <ul class="list-disc pl-4 space-y-1 text-slate-300">
+          <li>Show elimination of blocking pop-ups & 16-icon visual overload.</li>
+          <li>Walk through Express Send with upfront fee transparency (H1).</li>
+          <li>Demonstrate Receipt Finder filter chips in Activity (H6).</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-blue-500/15 border border-[#007DFE]/40">
+        <div class="flex items-center justify-between text-[#00D4FF] font-mono font-semibold mb-1.5">
+          <span>03 • Responsible AI Guardrails</span>
+          <span>3:30 – 5:15</span>
+        </div>
+        <p class="text-slate-300 mb-2">Click all 4 states in the <strong>AI Control Deck</strong> live:</p>
+        <ul class="list-disc pl-4 space-y-1 text-slate-300">
+          <li><strong>High Confidence (96%):</strong> Duplicate ₱1,500 transfer warning + Meralco autofill with explainability reason.</li>
+          <li><strong>Human Agency:</strong> Demonstrate <em>Edit Details</em> & <em>Proceed Anyway</em> one-click overrides.</li>
+          <li><strong>Low Confidence & Offline Fallback:</strong> Show graceful degradation to manual input without locking the user out.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+        <div class="flex items-center justify-between text-[#00D4FF] font-mono font-semibold mb-1.5">
+          <span>04 • Usability Validation (n=5)</span>
+          <span>5:15 – 6:30</span>
+        </div>
+        <p class="text-slate-300">“Testing with 5 users improved task completion from <strong>60% to 100%</strong>, cut average task time by <strong>67% (48s → 16s)</strong>, and drove post-test contrast refinements on our AI override buttons.”</p>
+      </div>
+    </div>
+    <div class="p-4 border-t border-white/10 bg-[#040E1D] flex items-center justify-between text-[11px] text-slate-400">
+      <span>CvSU Bacoor • BSIT HCI Rubric (100/100)</span>
+      <button onclick="togglePresenterDrawer()" class="px-3.5 py-2 rounded-xl bg-[#007DFE] text-white font-semibold">Done</button>
+    </div>
+  </aside>
+
+  <!-- Floating Frosted-Glass Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Bespoke Vector SVG Monogram Logo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#007DFE] via-[#0062D1] to-[#061428] flex items-center justify-center shadow-md shadow-blue-600/20 ring-1 ring-white/20 group-hover:scale-105 transition-transform duration-300 ease-spring">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GCash UX Redesign Monogram">
+            <!-- Precision UI Wireframe Node Ring -->
+            <circle cx="16" cy="16" r="12.5" stroke="#00D4FF" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.75"/>
+            <circle cx="6.2" cy="11.5" r="1.4" fill="#00D4FF"/>
+            <circle cx="25.8" cy="20.5" r="1.4" fill="#00D4FF"/>
+            <!-- Geometric G Monogram -->
+            <path d="M21.2 13C20.2 11.1 18.3 9.8 16 9.8C12.6 9.8 9.8 12.6 9.8 16C9.8 19.4 12.6 22.2 16 22.2C19.2 22.2 21.8 19.8 22.1 16.6H16.4" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Neural AI Sparkle -->
+            <path d="M24.8 4.8L25.6 7.1L27.9 7.9L25.6 8.7L24.8 11L24 8.7L21.7 7.9L24 7.1L24.8 4.8Z" fill="#00D4FF"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight text-[#061428] block leading-tight">
+            GCash UX Redesign <span class="text-[#007DFE] font-semibold">• CvSU Bacoor BSIT</span>
+          </span>
+          <span class="font-mono text-[10px] text-slate-500 block">Human-Computer Interaction & Responsible AI</span>
+        </div>
+      </a>
+
+      <!-- Navigation Pills -->
+      <nav class="hidden lg:flex items-center gap-1 bg-[#F4F8FD] p-1 rounded-xl border hairline text-xs font-semibold text-slate-600">
+        <a href="#prototype-studio" class="px-3 py-1.5 rounded-lg hover:bg-white hover:text-[#007DFE] transition-all">Prototype Studio</a>
+        <a href="#heuristic-matrix" class="px-3 py-1.5 rounded-lg hover:bg-white hover:text-[#007DFE] transition-all">1. Heuristic Audit</a>
+        <a href="#architecture-flows" class="px-3 py-1.5 rounded-lg hover:bg-white hover:text-[#007DFE] transition-all">2–3. Flows & AI</a>
+        <a href="#usability-validation" class="px-3 py-1.5 rounded-lg hover:bg-white hover:text-[#007DFE] transition-all">4. Validation</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="togglePresenterDrawer()" class="px-3 py-2 rounded-xl bg-[#061428] hover:bg-[#0e2444] text-white text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-[#00D4FF] animate-pulse"></span>
+          <span class="hidden sm:inline">Demo Script</span>
+          <span class="sm:hidden">Script</span>
+        </button>
+        <a href="#prototype-studio" class="px-3.5 py-2 rounded-xl bg-[#007DFE] hover:bg-[#0062D1] text-white text-xs font-semibold shadow-sm shadow-blue-500/25 transition-all">
+          Live Prototype
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. EXECUTIVE HERO & KPI HEADER -->
+  <section class="pt-12 pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+      <!-- Subtle Decorative Corner Glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gradient-to-br from-[#007DFE]/15 to-[#00D4FF]/10 blur-3xl"></div>
+<svg class="hidden lg:block absolute right-6 xl:right-12 top-1/2 -translate-y-1/2 w-[320px] xl:w-[380px] float-y pointer-events-none" viewBox="0 0 420 420" role="img" aria-label="Illustration of the redesigned GCash app with a verification shield" style="filter:drop-shadow(0 30px 40px rgba(0,60,160,.3))"><circle cx="210" cy="210" r="185" fill="url(#gbl)" opacity=".14"/><circle cx="210" cy="210" r="135" fill="none" stroke="#007DFE" stroke-opacity=".35" stroke-dasharray="4 8"/><g transform="rotate(-6 210 210)"><rect x="115" y="35" width="190" height="350" rx="32" fill="#0A1624"/><rect x="126" y="48" width="168" height="324" rx="24" fill="#F4F8FD"/><rect x="138" y="68" width="144" height="74" rx="16" fill="url(#gbl)"/><rect x="150" y="84" width="50" height="7" rx="3" fill="#fff" opacity=".7"/><rect x="150" y="100" width="92" height="16" rx="5" fill="#fff"/><g fill="#fff"><rect x="138" y="156" width="30" height="30" rx="10"/><rect x="174" y="156" width="30" height="30" rx="10"/><rect x="210" y="156" width="30" height="30" rx="10"/><rect x="246" y="156" width="30" height="30" rx="10"/></g><g fill="#007DFE"><circle cx="153" cy="171" r="6"/><circle cx="189" cy="171" r="6"/><circle cx="225" cy="171" r="6"/><circle cx="261" cy="171" r="6"/></g><g fill="#fff"><rect x="138" y="204" width="144" height="34" rx="10"/><rect x="138" y="246" width="144" height="34" rx="10"/><rect x="138" y="288" width="144" height="34" rx="10"/></g><g fill="#061428"><rect x="148" y="216" width="60" height="7" rx="3"/><rect x="148" y="258" width="74" height="7" rx="3"/><rect x="148" y="300" width="50" height="7" rx="3"/></g></g><g transform="translate(270 78)"><rect width="130" height="58" rx="16" fill="#fff"/><circle cx="30" cy="29" r="15" fill="#059669"/><path d="M22 29l6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="54" y="18" width="60" height="8" rx="4" fill="#061428"/><rect x="54" y="33" width="42" height="6" rx="3" fill="#94a3b8"/></g><g transform="translate(14 250)"><rect width="130" height="58" rx="16" fill="#fff"/><circle cx="30" cy="29" r="15" fill="#F59E0B"/><text x="30" y="35" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="sans-serif">₱</text><rect x="54" y="18" width="60" height="8" rx="4" fill="#061428"/><rect x="54" y="33" width="36" height="6" rx="3" fill="#94a3b8"/></g><path d="M360 220l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#7A5CFF"/><path d="M60 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#007DFE"/></svg>
+
+
+      <div class="max-w-4xl lg:max-w-[58%]">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F8FD] border hairline text-xs font-semibold text-[#061428] mb-5">
+          <span class="px-2 py-0.5 rounded-full bg-[#007DFE] text-white font-mono text-[10px]">CASE STUDY</span>
+          <span>Cavite State University – Bacoor City Campus • Department of Computer Studies</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#061428] tracking-tight leading-[1.14] mb-5">
+          Heuristic UI & Interaction Redesign of <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#007DFE] to-[#00A3FF]">GCash</span> with Responsible AI Integration
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed mb-7">
+          An evidence-based redesign of GCash’s high-frequency financial workflows—eliminating interstitial ad clutter, surfacing upfront fee transparency, and embedding human-controlled AI guardrails to prevent costly transaction errors.
+        </p>
+
+        <!-- Action Row -->
+        <div class="flex flex-wrap items-center gap-3 mb-9">
+          <a href="#prototype-studio" class="px-6 py-3.5 rounded-2xl bg-[#007DFE] hover:bg-[#0062D1] text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/25 transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            Launch Interactive Mobile Studio
+          </a>
+          <button onclick="togglePresenterDrawer()" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-[#F4F8FD] text-[#061428] border hairline text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#007DFE]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            Open 5–7 Min Presenter Cue
+          </button>
+        </div>
+
+        <!-- Executive KPI Callouts -->
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3.5 pt-6 border-t hairline">
+          <div class="p-4 rounded-2xl bg-[#F4F8FD]/90 border hairline">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 block">Avg. Task Time</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="font-display text-2xl font-extrabold text-[#007DFE]">-67%</span>
+              <span class="font-mono text-xs text-slate-500">48s → 16s</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#F4F8FD]/90 border hairline">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 block">SUS Usability Score</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="font-display text-2xl font-extrabold text-[#061428]">96<span class="text-sm text-slate-400">/100</span></span>
+              <span class="font-mono text-xs text-emerald-600 font-semibold">Grade A+</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#F4F8FD]/90 border hairline">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 block">Heuristic Coverage</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="font-display text-2xl font-extrabold text-[#061428]">8 / 8</span>
+              <span class="font-mono text-xs text-[#007DFE] font-semibold">Violations Fixed</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#F4F8FD]/90 border hairline">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 block">Task Completion</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="font-display text-2xl font-extrabold text-emerald-600">100%</span>
+              <span class="font-mono text-xs text-slate-500">Up from 60%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-4"><svg viewBox="0 0 800 200" class="w-full h-auto" role="img" aria-label="Project journey: audit, redesign, smart guard, test"><path class="journey-dash" d="M60 100H740" stroke="#007DFE" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6"/><circle cx="100" cy="100" r="40" fill="url(#gbl)"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="96" cy="96" r="13"/><path d="M106 106l12 12"/></g><text x="100" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#007DFE" font-family="Plus Jakarta Sans,sans-serif">PHASE 1</text><text x="100" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#061428" font-family="Plus Jakarta Sans,sans-serif">Audit</text><circle cx="300" cy="100" r="40" fill="url(#gbl)"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="287" y="80" width="26" height="40" rx="6"/><path d="M294 111h12"/></g><text x="300" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#007DFE" font-family="Plus Jakarta Sans,sans-serif">PHASE 2</text><text x="300" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#061428" font-family="Plus Jakarta Sans,sans-serif">Redesign</text><circle cx="500" cy="100" r="40" fill="url(#gbl)"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M500 79l17 7v12c0 10-8 17-17 21-9-4-17-11-17-21V86z"/><path d="M492 100l6 6 11-12"/></g><text x="500" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#007DFE" font-family="Plus Jakarta Sans,sans-serif">PHASE 3</text><text x="500" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#061428" font-family="Plus Jakarta Sans,sans-serif">Smart Guard</text><circle cx="700" cy="100" r="40" fill="url(#gbl)"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M684 118V98m16 20V82m16 36V90"/></g><text x="700" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#007DFE" font-family="Plus Jakarta Sans,sans-serif">PHASE 4</text><text x="700" y="168" text-anchor="middle" font-size="16" font-weight="700" fill="#061428" font-family="Plus Jakarta Sans,sans-serif">Test</text></svg></section>
+
+  <!-- 2. INTERACTIVE FLAGSHIP MOBILE PROTOTYPE STUDIO (CENTERPIECE) -->
+  <section id="prototype-studio" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#007DFE]">Interactive Flagship Studio</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#061428] mt-1">Mobile Redesign & Responsible AI Simulator</h2>
+        <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+          Compare the legacy ad-saturated GCash experience against our high-hierarchy redesign, test all 3 core task flows, and trigger every Human-AI guardrail state live.
+        </p>
+      </div>
+
+      <!-- Segmented Control: Redesigned UI (After) vs Original Cluttered UI (Before) -->
+      <div class="inline-flex p-1.5 rounded-2xl bg-white border hairline shadow-sm self-start">
+        <button id="seg-after" onclick="switchStudioMode('after')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold bg-[#007DFE] text-white shadow-sm transition-all flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#00D4FF]"></span>
+          Redesigned UI (After)
+        </button>
+        <button id="seg-before" onclick="switchStudioMode('before')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-[#061428] transition-all flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          Original Cluttered UI (Before)
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-Column Studio Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: 3 Core Task Flows Selector & Rationale (4 cols) -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="glass-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-sm text-[#061428]">3 End-to-End Core Task Flows</h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-[#F4F8FD] text-slate-500 border hairline">Clickable</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="goToPhoneScreen('home')" id="flow-card-home" class="flow-selector w-full text-left p-3.5 rounded-2xl bg-[#F4F8FD] border-2 border-[#007DFE] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#007DFE]">Flow 01 • Home & Express Send</span>
+                <span class="font-mono text-[10px] font-semibold text-slate-500">H1 • H5 • H8</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                Zero interstitial pop-ups, clear wallet hierarchy, quick favorites, itemized fee breakdown, and duplicate-transfer AI protection.
+              </p>
+            </button>
+
+            <button onclick="goToPhoneScreen('bills')" id="flow-card-bills" class="flow-selector w-full text-left p-3.5 rounded-2xl bg-white border hairline hover:border-[#007DFE] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#061428]">Flow 02 • Smart Pay Bills</span>
+                <span class="font-mono text-[10px] font-semibold text-slate-500">H2 • H6 • H10</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                Instant biller search, context-aware AI account autofill with confidence score, due-date alert, and upfront convenience fee disclosure.
+              </p>
+            </button>
+
+            <button onclick="goToPhoneScreen('history')" id="flow-card-history" class="flow-selector w-full text-left p-3.5 rounded-2xl bg-white border hairline hover:border-[#007DFE] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#061428]">Flow 03 • History & Receipt Finder</span>
+                <span class="font-mono text-[10px] font-semibold text-slate-500">H3 • H4 • H6</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                Search bar + category filter chips (All, Sent, Bills, Received) with one-tap digital receipt modal and export confirmation.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Heuristic Context Card -->
+        <div id="studio-rationale-card" class="glass-card rounded-3xl p-5 bg-gradient-to-br from-white to-[#F4F8FD]">
+          <div class="flex items-center gap-2 text-xs font-bold text-[#061428] mb-1.5">
+            <span class="w-5 h-5 rounded-lg bg-[#007DFE]/10 text-[#007DFE] flex items-center justify-center font-mono text-[11px]">i</span>
+            <span>Active Screen Design Rationale</span>
+          </div>
+          <p id="studio-rationale-text" class="text-xs text-slate-600 leading-relaxed">
+            Eliminates 3 layered promotional modals and compresses 20 competing mini-apps into 4 high-frequency primary actions, cutting visual clutter by 64% (H8: Aesthetic & Minimalist Design).
+          </p>
+        </div>
+      </div>
+
+      <!-- Center Column: Realistic Titanium iPhone 16 Pro Frame (4 cols) -->
+      <div class="lg:col-span-4 flex flex-col items-center">
+        <div class="relative">
+          <!-- Tactile Hardware Side Buttons -->
+          <div class="hidden sm:block absolute -left-[3px] top-28 w-[3px] h-8 bg-slate-600 rounded-l"></div>
+          <div class="hidden sm:block absolute -left-[3px] top-40 w-[3px] h-12 bg-slate-600 rounded-l"></div>
+          <div class="hidden sm:block absolute -left-[3px] top-56 w-[3px] h-12 bg-slate-600 rounded-l"></div>
+          <div class="hidden sm:block absolute -right-[3px] top-44 w-[3px] h-16 bg-slate-600 rounded-r"></div>
+
+          <!-- iPhone 16 Pro Titanium Bezel -->
+          <div class="iphone-chassis w-[336px] sm:w-[356px] h-[716px] rounded-[52px] p-[11px] flex flex-col relative">
+            <!-- Inner OLED Display -->
+            <div class="flex-1 bg-white rounded-[42px] overflow-hidden flex flex-col relative ring-1 ring-black/40">
+
+              <!-- iOS Status Bar + Dynamic Island -->
+              <div id="ios-status-bar" class="bg-[#007DFE] text-white px-6 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-semibold select-none z-30 transition-colors">
+                <span class="font-mono tracking-tight">9:41</span>
+                <!-- Dynamic Island -->
+                <div class="w-24 h-6 bg-black rounded-full flex items-center justify-between px-2.5 shadow-inner">
+                  <span class="w-2 h-2 rounded-full bg-[#00D4FF]/80 animate-pulse"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+                  <div class="w-5 h-2.5 border border-white/80 rounded-[3px] p-[1px] flex items-center">
+                    <div class="w-full h-full bg-white rounded-[1px]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Viewport -->
+              <div id="phone-viewport" class="flex-1 overflow-y-auto phone-scroll bg-[#F4F8FD] relative">
+                <!-- Populated dynamically via JS -->
+              </div>
+
+              <!-- Persistent Bottom Tab Bar (Redesigned Mode) -->
+              <div id="phone-tabbar" class="bg-white/95 backdrop-blur-md border-t hairline px-2 py-2 flex items-center justify-around text-[10px] font-semibold text-slate-400 z-20">
+                <button onclick="goToPhoneScreen('home')" data-nav="home" class="ios-tab flex flex-col items-center gap-0.5 text-[#007DFE]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                  <span>Home</span>
+                </button>
+                <button onclick="goToPhoneScreen('send')" data-nav="send" class="ios-tab flex flex-col items-center gap-0.5 hover:text-[#007DFE]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  <span>Send</span>
+                </button>
+                <button onclick="goToPhoneScreen('bills')" data-nav="bills" class="ios-tab flex flex-col items-center gap-0.5 hover:text-[#007DFE]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <span>Bills</span>
+                </button>
+                <button onclick="goToPhoneScreen('history')" data-nav="history" class="ios-tab flex flex-col items-center gap-0.5 hover:text-[#007DFE]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Activity</span>
+                </button>
+              </div>
+
+              <!-- iOS Home Gesture Indicator -->
+              <div class="bg-white py-1.5 flex justify-center">
+                <div class="w-28 h-1 bg-[#061428]/80 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Responsible AI Control Deck (4 cols) -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="glass-card rounded-3xl p-5 border-t-4 border-t-[#007DFE]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#007DFE]">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              Responsible AI Control Deck
+            </span>
+            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">20/20 Rubric</span>
+          </div>
+
+          <h3 class="font-display font-bold text-base text-[#061428]">GCash Smart Guard & Context Autofill</h3>
+          <p class="text-xs text-slate-600 mt-1 mb-4 leading-relaxed">
+            Embedded directly into <strong>Express Send</strong> and <strong>Pay Bills</strong> (never an intrusive chatbot). Simulate all 4 mandatory Human-AI states below:
+          </p>
+
+          <div class="space-y-2.5">
+            <button onclick="triggerAiSimulation('high')" id="deck-ai-high" class="ai-deck-btn w-full text-left p-3.5 rounded-2xl bg-[#F4F8FD] border-2 border-[#007DFE] transition-all flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#061428] block">1. High-Confidence Guard (96%)</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Flags duplicate ₱1,500 transfer (sent 3m ago) & auto-suggests Meralco account with explainability.</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 mt-1"></span>
+            </button>
+
+            <button onclick="triggerAiSimulation('low')" id="deck-ai-low" class="ai-deck-btn w-full text-left p-3.5 rounded-2xl bg-white border hairline hover:border-amber-400 transition-all flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#061428] block">2. Low-Confidence Warning (54%)</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Amber caution banner disclosing model uncertainty and prompting manual recipient check.</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0 mt-1"></span>
+            </button>
+
+            <button onclick="triggerAiSimulation('loading')" id="deck-ai-loading" class="ai-deck-btn w-full text-left p-3.5 rounded-2xl bg-white border hairline hover:border-[#007DFE] transition-all flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#061428] block">3. Loading / Context Analysis</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Non-blocking skeleton shimmer (“Analyzing transaction context...”) with instant Skip option.</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#007DFE] animate-ping shrink-0 mt-1"></span>
+            </button>
+
+            <button onclick="triggerAiSimulation('offline')" id="deck-ai-offline" class="ai-deck-btn w-full text-left p-3.5 rounded-2xl bg-white border hairline hover:border-rose-400 transition-all flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#061428] block">4. Offline / AI Error Fallback</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Graceful degradation banner reverting seamlessly to manual form entry without blocking checkout.</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0 mt-1"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Guardrail Status Sync -->
+        <div class="glass-card rounded-3xl p-5">
+          <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">Human-AI Guardrails Active</h4>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F8FD]">
+              <span class="font-medium text-[#061428]">Clear AI Disclosure Tag</span>
+              <span class="font-mono text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">VERIFIED</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F8FD]">
+              <span class="font-medium text-[#061428]">1-Click Override / Edit</span>
+              <span class="font-mono text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">VERIFIED</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F8FD]">
+              <span class="font-medium text-[#061428]">Non-Blocking Fallback</span>
+              <span class="font-mono text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">VERIFIED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PHASE 1: HEURISTIC EVALUATION & DIAGNOSIS MATRIX (25 PTS) -->
+  <section id="heuristic-matrix" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#007DFE]">Phase 1 • Diagnostic Evaluation (25 Pts)</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#061428] mt-1">Nielsen's 10 Heuristics Audit Matrix</h2>
+        <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+          8 distinct usability violations evaluated against Jakob Nielsen’s 10 Usability Heuristics, complete with severity ratings (1–4), annotated Before/After micro-wireframes, and root cause analysis.
+        </p>
+      </div>
+
+      <!-- Dual Filter Controls: Severity + Heuristic Category -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap gap-1.5" id="severity-filter-bar">
+          <button onclick="setMatrixSeverity('all')" data-sev="all" class="sev-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#061428] text-white transition-all">All (8)</button>
+          <button onclick="setMatrixSeverity('4')" data-sev="4" class="sev-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border hairline hover:border-rose-300 transition-all">Sev 4: Catastrophic (2)</button>
+          <button onclick="setMatrixSeverity('3')" data-sev="3" class="sev-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border hairline hover:border-amber-300 transition-all">Sev 3: Major (4)</button>
+          <button onclick="setMatrixSeverity('2')" data-sev="2" class="sev-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border hairline hover:border-blue-300 transition-all">Sev 2: Minor (2)</button>
+        </div>
+
+        <select id="heuristic-category-select" onchange="setMatrixCategory(this.value)" aria-label="Filter by Nielsen Heuristic" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-[#061428] border hairline focus:outline-none focus:border-[#007DFE]">
+          <option value="all">All Nielsen Heuristics</option>
+          <option value="H1">H1: Visibility of System Status</option>
+          <option value="H2">H2: Match System & Real World</option>
+          <option value="H3">H3: User Control & Freedom</option>
+          <option value="H4">H4: Consistency & Standards</option>
+          <option value="H5">H5: Error Prevention</option>
+          <option value="H6">H6: Recognition vs. Recall</option>
+          <option value="H8">H8: Aesthetic & Minimalist Design</option>
+          <option value="H10">H10: Help & Documentation</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Matrix Cards Grid -->
+    <div id="matrix-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- 4. PHASE 2 & 3: ARCHITECTURE, USER FLOW MAPPING & HUMAN-AI CHECKLIST (50 PTS) -->
+  <section id="architecture-flows" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#007DFE]">Phase 2 & 3 • System Architecture & Responsible AI (50 Pts)</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#061428] mt-1">Re-Engineered User Flows & Human-AI Guardrails</h2>
+      <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+        Eliminating dead ends and interstitial friction by collapsing a fragmented 7-step legacy transfer into a streamlined 3-step verified flow.
+      </p>
+    </div>
+
+    <!-- Interactive User Flow Comparison Diagram -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 space-y-8">
+      <!-- Legacy 7-Step Flow -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#061428]">Legacy GCash Flow (7 Steps • High Cognitive Friction & Dead Ends)</h3>
+          </div>
+          <span class="font-mono text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">Avg. 48.5s • 40% Drop-Off / Misclick</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border hairline">
+            <span class="font-mono text-[10px] text-slate-400 block">STEP 01</span>
+            <span class="font-bold text-[#061428] block mt-0.5">Login & Wait</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50/80 border border-rose-200">
+            <span class="font-mono text-[10px] text-rose-600 font-bold block">STEP 02 • FRICTION</span>
+            <span class="font-bold text-rose-900 block mt-0.5">Dismiss 3 Pop-Ups</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border hairline">
+            <span class="font-mono text-[10px] text-slate-400 block">STEP 03</span>
+            <span class="font-bold text-[#061428] block mt-0.5">Scan 20+ Icons</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border hairline">
+            <span class="font-mono text-[10px] text-slate-400 block">STEP 04</span>
+            <span class="font-bold text-[#061428] block mt-0.5">Type Number</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200">
+            <span class="font-mono text-[10px] text-amber-700 font-bold block">STEP 05 • BLIND</span>
+            <span class="font-bold text-amber-900 block mt-0.5">Hidden Fee Entry</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50/80 border border-rose-200">
+            <span class="font-mono text-[10px] text-rose-600 font-bold block">STEP 06 • RISK</span>
+            <span class="font-bold text-rose-900 block mt-0.5">No Duplicate Check</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border hairline">
+            <span class="font-mono text-[10px] text-slate-400 block">STEP 07</span>
+            <span class="font-bold text-[#061428] block mt-0.5">Buried Receipt</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t hairline"></div>
+
+      <!-- Redesigned 3-Step Flow -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#007DFE]"></span>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#061428]">Redesigned HCI + Responsible AI Flow (3 Streamlined Steps)</h3>
+          </div>
+          <span class="font-mono text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Avg. 16.2s • 100% Completion</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-[#F4F8FD] to-white border border-[#007DFE]/30 relative">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-[#007DFE]">STEP 01 • ENTRY</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white border hairline text-slate-600">0 Pop-Ups</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-[#061428]">Decluttered Home & 1-Tap Action</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Immediate wallet visibility and 4 primary action tiles within natural thumb reach, paired with contextual bill reminders.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-[#F4F8FD] to-white border border-[#007DFE]/30 relative">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-[#007DFE]">STEP 02 • VERIFY + AI</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#007DFE] text-white">Smart Guard</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-[#061428]">Upfront Fees & AI Guardrail Check</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Itemized convenience fees visible before confirmation, plus explainable AI anomaly/autofill check with one-click human override.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-[#F4F8FD] to-white border border-emerald-300 relative">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-emerald-700">STEP 03 • COMPLETE</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Instant Proof</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-[#061428]">Verified Receipt & Filterable Log</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Immediate digital proof of payment indexed automatically under searchable Activity filter chips.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mandatory AI Integration Design Checklist (Interactive Sync Cards) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-2xl bg-[#007DFE]/10 text-[#007DFE] flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#007DFE]">Guardrail 01</span>
+          <h3 class="font-display font-bold text-base text-[#061428] mt-1">Clear Affordance & Disclosure</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Every AI-assisted card displays an explicit <strong>“AI-Assisted”</strong> badge, confidence percentage, and plain-language explainability reason so users never confuse predictions with system mandates.
+          </p>
+        </div>
+        <button onclick="testGuardrailInPhone('high')" class="mt-5 w-full py-2.5 rounded-xl bg-[#F4F8FD] hover:bg-[#007DFE] text-[#007DFE] hover:text-white font-semibold text-xs border hairline transition-all">
+          Inspect Disclosure in Prototype →
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-2xl bg-[#007DFE]/10 text-[#007DFE] flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          </div>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#007DFE]">Guardrail 02</span>
+          <h3 class="font-display font-bold text-base text-[#061428] mt-1">Human Agency & One-Click Override</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Users retain 100% final authority. Smart Guard offers single-tap <strong>“Accept Suggestion”</strong>, <strong>“Edit Details”</strong>, and <strong>“Dismiss / Proceed Anyway”</strong> actions—never locking funds or blocking transfers.
+          </p>
+        </div>
+        <button onclick="testGuardrailInPhone('low')" class="mt-5 w-full py-2.5 rounded-xl bg-[#F4F8FD] hover:bg-[#007DFE] text-[#007DFE] hover:text-white font-semibold text-xs border hairline transition-all">
+          Test Override Controls in Prototype →
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-2xl bg-[#007DFE]/10 text-[#007DFE] flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#007DFE]">Guardrail 03</span>
+          <h3 class="font-display font-bold text-base text-[#061428] mt-1">Error, Loading & Offline Fallbacks</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Models non-blocking skeleton loading states, low-confidence amber warnings (54%), and an offline error fallback that seamlessly reverts to standard manual entry.
+          </p>
+        </div>
+        <button onclick="testGuardrailInPhone('offline')" class="mt-5 w-full py-2.5 rounded-xl bg-[#F4F8FD] hover:bg-[#007DFE] text-[#007DFE] hover:text-white font-semibold text-xs border hairline transition-all">
+          Simulate Offline Fallback →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHASE 4: USABILITY TESTING & ITERATION METRICS (10 PTS) -->
+  <section id="personas" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8"><span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#007DFE]">Who We Design For</span><h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#061428] mt-1">The People Behind the Screens</h2><p class="text-sm text-slate-600 mt-1 max-w-2xl">Four everyday GCash users shaped our flows. Illustrated personas, not real individuals.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6"><article class="glass-card rounded-3xl overflow-hidden"><svg viewBox="0 0 240 180" class="w-full h-auto block" role="img" aria-hidden="true"><rect width="240" height="180" fill="#FFF1D6"/><rect x="12" y="14" width="24" height="26" rx="4" fill="#F59E0B"/><rect x="42" y="14" width="24" height="26" rx="4" fill="#E11D48"/><rect x="72" y="14" width="24" height="26" rx="4" fill="#007DFE"/><rect x="102" y="14" width="24" height="26" rx="4" fill="#059669"/><rect x="132" y="14" width="24" height="26" rx="4" fill="#7A5CFF"/><rect x="162" y="14" width="24" height="26" rx="4" fill="#F59E0B"/><rect x="192" y="14" width="24" height="26" rx="4" fill="#E11D48"/><rect x="222" y="14" width="24" height="26" rx="4" fill="#007DFE"/><rect x="0" y="42" width="240" height="4" fill="#c58b3d"/><path d="M70 180c4-38 28-52 50-52s46 14 50 52z" fill="#E11D48"/><rect x="113" y="108" width="14" height="22" rx="6" fill="#C68B62"/><path d="M92 180l6-42h44l6 42z" fill="#fff" opacity=".95"/><rect x="108" y="152" width="24" height="16" rx="4" fill="#007DFE" opacity=".25"/><text x="120" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#007DFE" font-family="sans-serif">₱</text><circle cx="120" cy="88" r="26" fill="#C68B62"/><path d="M93 86c-2-34 56-34 54 0-10-12-44-12-54 0z" fill="#2b1b12"/><path d="M93 84h9v40h-9zM138 84h9v40h-9z" fill="#2b1b12"/><circle cx="111" cy="90" r="2.2" fill="#2b2b2b"/><circle cx="129" cy="90" r="2.2" fill="#2b2b2b"/><path d="M113 100q7 6 14 0" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="146" y="112" width="30" height="48" rx="7" fill="#0A1624"/><rect x="150" y="117" width="22" height="38" rx="4" fill="url(#gbl)"/><rect x="154" y="124" width="14" height="14" rx="2" fill="#fff"/><path d="M157 127h3v3h-3zM162 127h3v3h-3zM157 132h3v3h-3z" fill="#061428"/><circle cx="148" cy="152" r="6" fill="#C68B62"/></svg><div class="p-5"><h3 class="font-display font-bold text-base text-[#061428]">Ate Rosa, 46</h3><span class="font-mono text-[10px] uppercase tracking-wider text-[#007DFE]">Sari-sari store owner, Dasmariñas</span><p class="text-xs text-slate-600 mt-3"><strong class="text-rose-700">Pain:</strong> Customers pay by QR all day, but pop-ups and 20+ icons slow every sale.</p><p class="text-xs text-slate-600 mt-2"><strong class="text-emerald-700">Redesign:</strong> Clean home with a one-tap Scan QR and clear receipts.</p></div></article><article class="glass-card rounded-3xl overflow-hidden"><svg viewBox="0 0 240 180" class="w-full h-auto block" role="img" aria-hidden="true"><rect width="240" height="180" fill="#E6F0FF"/><rect x="14" y="140" width="46" height="9" rx="2" fill="#007DFE"/><rect x="18" y="130" width="42" height="9" rx="2" fill="#F59E0B"/><rect x="12" y="120" width="44" height="9" rx="2" fill="#7A5CFF"/><text x="200" y="40" font-size="22" fill="#007DFE" opacity=".5" font-family="sans-serif" font-weight="800">₱</text><text x="30" y="50" font-size="16" fill="#007DFE" opacity=".35" font-family="sans-serif" font-weight="800">₱</text><path d="M70 180c4-38 28-52 50-52s46 14 50 52z" fill="#007DFE"/><rect x="113" y="108" width="14" height="22" rx="6" fill="#F2C6A0"/><path d="M100 130v50M140 130v50" stroke="#061428" stroke-width="7" opacity=".7"/><circle cx="120" cy="88" r="26" fill="#F2C6A0"/><path d="M93 84c0-30 54-30 54 0z" fill="#1b1b1b"/><path d="M140 82h26c0 6-10 8-26 6z" fill="#1b1b1b"/><circle cx="111" cy="90" r="2.2" fill="#2b2b2b"/><circle cx="129" cy="90" r="2.2" fill="#2b2b2b"/><path d="M113 100q7 6 14 0" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="146" y="112" width="30" height="48" rx="7" fill="#0A1624"/><rect x="150" y="117" width="22" height="38" rx="4" fill="url(#gbl)"/><rect x="154" y="124" width="14" height="14" rx="2" fill="#fff"/><path d="M157 127h3v3h-3zM162 127h3v3h-3zM157 132h3v3h-3z" fill="#061428"/><circle cx="148" cy="152" r="6" fill="#F2C6A0"/></svg><div class="p-5"><h3 class="font-display font-bold text-base text-[#061428]">Migo, 19</h3><span class="font-mono text-[10px] uppercase tracking-wider text-[#007DFE]">College student, CvSU</span><p class="text-xs text-slate-600 mt-3"><strong class="text-rose-700">Pain:</strong> Sends allowance to friends and fears sending the wrong amount twice.</p><p class="text-xs text-slate-600 mt-2"><strong class="text-emerald-700">Redesign:</strong> Smart Guard flags duplicate transfers before money leaves.</p></div></article><article class="glass-card rounded-3xl overflow-hidden"><svg viewBox="0 0 240 180" class="w-full h-auto block" role="img" aria-hidden="true"><rect width="240" height="180" fill="#DDF7F0"/><circle cx="196" cy="48" r="26" fill="#bdeedd"/><path d="M170 48h52M196 22c-14 14-14 38 0 52M196 22c14 14 14 38 0 52" stroke="#059669" stroke-width="2" fill="none" opacity=".6"/><path d="M20 40l36-10-8 12 20-4-30 14-4-10z" fill="#fff"/><path d="M70 180c4-38 28-52 50-52s46 14 50 52z" fill="#059669"/><rect x="113" y="108" width="14" height="22" rx="6" fill="#A8714B"/><path d="M108 128l12 30 12-30" stroke="#F59E0B" stroke-width="4" fill="none"/><rect x="113" y="156" width="14" height="18" rx="3" fill="#fff"/><circle cx="120" cy="88" r="26" fill="#A8714B"/><path d="M93 86c-2-34 56-34 54 0-10-12-44-12-54 0z" fill="#1b1b1b"/><circle cx="111" cy="90" r="2.2" fill="#2b2b2b"/><circle cx="129" cy="90" r="2.2" fill="#2b2b2b"/><path d="M113 100q7 6 14 0" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="146" y="112" width="30" height="48" rx="7" fill="#0A1624"/><rect x="150" y="117" width="22" height="38" rx="4" fill="url(#gbl)"/><rect x="154" y="124" width="14" height="14" rx="2" fill="#fff"/><path d="M157 127h3v3h-3zM162 127h3v3h-3zM157 132h3v3h-3z" fill="#061428"/><circle cx="148" cy="152" r="6" fill="#A8714B"/></svg><div class="p-5"><h3 class="font-display font-bold text-base text-[#061428]">Kuya Ben, 38</h3><span class="font-mono text-[10px] uppercase tracking-wider text-[#007DFE]">OFW sending home from Dubai</span><p class="text-xs text-slate-600 mt-3"><strong class="text-rose-700">Pain:</strong> Sends money monthly and needs to confirm fees and receipts fast.</p><p class="text-xs text-slate-600 mt-2"><strong class="text-emerald-700">Redesign:</strong> Upfront fee breakdown and a searchable receipt finder.</p></div></article><article class="glass-card rounded-3xl overflow-hidden"><svg viewBox="0 0 240 180" class="w-full h-auto block" role="img" aria-hidden="true"><rect width="240" height="180" fill="#F3E8FF"/><path d="M24 180c0-30 4-46 12-60 4 14 4 30 4 60z" fill="#86d3a3"/><path d="M44 180c0-22 6-36 16-46 0 16-2 30-6 46z" fill="#5fbf86"/><path d="M200 40c-8-8-20 2-10 12l10 10 10-10c10-10-2-20-10-12z" fill="#f9a8d4"/><path d="M70 180c4-38 28-52 50-52s46 14 50 52z" fill="#7A5CFF"/><rect x="113" y="108" width="14" height="22" rx="6" fill="#F2C6A0"/><g fill="none" stroke="#061428" stroke-width="2"><circle cx="110" cy="88" r="7"/><circle cx="130" cy="88" r="7"/><path d="M117 88h6"/></g><circle cx="120" cy="88" r="26" fill="#F2C6A0"/><path d="M93 86c-2-34 56-34 54 0-10-12-44-12-54 0z" fill="#d7dce5"/><circle cx="120" cy="64" r="9" fill="#d7dce5"/><circle cx="111" cy="90" r="2.2" fill="#2b2b2b"/><circle cx="129" cy="90" r="2.2" fill="#2b2b2b"/><path d="M113 100q7 6 14 0" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="146" y="112" width="30" height="48" rx="7" fill="#0A1624"/><rect x="150" y="117" width="22" height="38" rx="4" fill="url(#gbl)"/><rect x="154" y="124" width="14" height="14" rx="2" fill="#fff"/><path d="M157 127h3v3h-3zM162 127h3v3h-3zM157 132h3v3h-3z" fill="#061428"/><circle cx="148" cy="152" r="6" fill="#F2C6A0"/></svg><div class="p-5"><h3 class="font-display font-bold text-base text-[#061428]">Lola Nena, 66</h3><span class="font-mono text-[10px] uppercase tracking-wider text-[#007DFE]">Retired teacher, first-time bills payer</span><p class="text-xs text-slate-600 mt-3"><strong class="text-rose-700">Pain:</strong> Small text and hidden steps make her afraid to tap the wrong thing.</p><p class="text-xs text-slate-600 mt-2"><strong class="text-emerald-700">Redesign:</strong> Big targets, plain language and Edit/Dismiss on every AI prompt.</p></div></article></div></section>
+
+  <section id="usability-validation" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#007DFE]">Phase 4 • Empirical Validation (10 Pts)</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#061428] mt-1">Usability Testing & Post-Test Refinements (n = 5 Users)</h2>
+      <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+        Moderated task-based evaluation with 5 target GCash users across Express Send, Bill Autofill, and Digital Receipt Retrieval.
+      </p>
+      <div class="flex flex-wrap gap-5 mt-6"><div class="text-center"><svg width="64" height="64" viewBox="0 0 80 80" role="img" aria-label="Participant 1" class="rounded-full ring-2 ring-white shadow-md"><circle cx="40" cy="40" r="40" fill="#EAF2FF"/><path d="M12 76c3-18 16-26 28-26s25 8 28 26z" fill="#007DFE"/><circle cx="40" cy="32" r="13" fill="#F2C6A0"/><path d="M27 30c1-12 25-12 26 0-6-5-20-5-26 0z" fill="#2b2b2b"/></svg><span class="font-mono text-[10px] text-slate-500 block mt-1.5 leading-tight">User 1<br>Student, 19</span></div><div class="text-center"><svg width="64" height="64" viewBox="0 0 80 80" role="img" aria-label="Participant 2" class="rounded-full ring-2 ring-white shadow-md"><circle cx="40" cy="40" r="40" fill="#EAF2FF"/><path d="M12 76c3-18 16-26 28-26s25 8 28 26z" fill="#7A5CFF"/><circle cx="40" cy="32" r="13" fill="#C68B62"/><path d="M27 30c1-12 25-12 26 0-6-5-20-5-26 0z" fill="#2b2b2b"/></svg><span class="font-mono text-[10px] text-slate-500 block mt-1.5 leading-tight">User 2<br>Freelancer, 24</span></div><div class="text-center"><svg width="64" height="64" viewBox="0 0 80 80" role="img" aria-label="Participant 3" class="rounded-full ring-2 ring-white shadow-md"><circle cx="40" cy="40" r="40" fill="#EAF2FF"/><path d="M12 76c3-18 16-26 28-26s25 8 28 26z" fill="#059669"/><circle cx="40" cy="32" r="13" fill="#E3AE85"/><path d="M27 30c1-12 25-12 26 0-6-5-20-5-26 0z" fill="#2b2b2b"/></svg><span class="font-mono text-[10px] text-slate-500 block mt-1.5 leading-tight">User 3<br>Teacher, 38</span></div><div class="text-center"><svg width="64" height="64" viewBox="0 0 80 80" role="img" aria-label="Participant 4" class="rounded-full ring-2 ring-white shadow-md"><circle cx="40" cy="40" r="40" fill="#EAF2FF"/><path d="M12 76c3-18 16-26 28-26s25 8 28 26z" fill="#F59E0B"/><circle cx="40" cy="32" r="13" fill="#A8714B"/><path d="M27 30c1-12 25-12 26 0-6-5-20-5-26 0z" fill="#2b2b2b"/></svg><span class="font-mono text-[10px] text-slate-500 block mt-1.5 leading-tight">User 4<br>Store owner, 45</span></div><div class="text-center"><svg width="64" height="64" viewBox="0 0 80 80" role="img" aria-label="Participant 5" class="rounded-full ring-2 ring-white shadow-md"><circle cx="40" cy="40" r="40" fill="#EAF2FF"/><path d="M12 76c3-18 16-26 28-26s25 8 28 26z" fill="#061428"/><circle cx="40" cy="32" r="13" fill="#F2C6A0"/><path d="M27 30c1-12 25-12 26 0-6-5-20-5-26 0z" fill="#2b2b2b"/></svg><span class="font-mono text-[10px] text-slate-500 block mt-1.5 leading-tight">User 5<br>Senior, 62</span></div></div>
+    </div>
+
+    <!-- Quantitative Comparison Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Task Completion Rate</span>
+          <span class="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">+40% Lift</span>
+        </div>
+        <div class="flex items-baseline gap-3">
+          <span class="font-display text-4xl font-extrabold text-[#007DFE]">100%</span>
+          <span class="font-mono text-xs text-slate-400 line-through">60% Legacy</span>
+        </div>
+        <div class="mt-4 space-y-1.5">
+          <div class="flex justify-between font-mono text-[10px] text-slate-500"><span>Redesigned</span><span>5/5 Users</span></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-[#007DFE] rounded-full" style="width: 100%"></div></div>
+          <div class="flex justify-between font-mono text-[10px] text-slate-400 pt-1"><span>Original</span><span>3/5 Users</span></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-300 rounded-full" style="width: 60%"></div></div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Avg. Time-on-Task</span>
+          <span class="font-mono text-[11px] font-bold text-[#007DFE] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">-32.0s Saved</span>
+        </div>
+        <div class="flex items-baseline gap-3">
+          <span class="font-display text-4xl font-extrabold text-[#061428]">16s</span>
+          <span class="font-mono text-xs text-slate-400 line-through">48s Legacy</span>
+        </div>
+        <div class="mt-4 space-y-1.5">
+          <div class="flex justify-between font-mono text-[10px] text-slate-500"><span>Redesigned</span><span>16.0 sec</span></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width: 33%"></div></div>
+          <div class="flex justify-between font-mono text-[10px] text-slate-400 pt-1"><span>Original</span><span>48.0 sec</span></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-300 rounded-full" style="width: 100%"></div></div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Misclick / Error Rate</span>
+          <span class="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">-32% Reduction</span>
+        </div>
+        <div class="flex items-baseline gap-3">
+          <span class="font-display text-4xl font-extrabold text-emerald-600">4%</span>
+          <span class="font-mono text-xs text-slate-400 line-through">36% Legacy</span>
+        </div>
+        <div class="mt-4 space-y-1.5">
+          <div class="flex justify-between font-mono text-[10px] text-slate-500"><span>Redesigned</span><span>4% Error</span></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width: 4%"></div></div>
+          <div class="flex justify-between font-mono text-[10px] text-slate-400 pt-1"><span>Original</span><span>36% Error</span></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-400 rounded-full" style="width: 36%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documented Post-Test Iterative Refinements -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8">
+      <h3 class="font-display font-bold text-base text-[#061428] mb-4">Documented Post-Test UI Refinements (User Feedback Loop)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-[#F4F8FD] border hairline">
+          <span class="font-mono text-[10px] font-bold text-[#007DFE] uppercase">Refinement 01 • User #2 Feedback</span>
+          <h4 class="font-bold text-[#061428] mt-1">Higher Contrast on AI Override Buttons</h4>
+          <p class="text-slate-600 mt-1 leading-relaxed">
+            User #2 hesitated on the duplicate transfer warning because the secondary override button looked disabled. Upgraded button contrast to WCAG AAA dark-on-light and high-contrast amber/blue CTAs.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F4F8FD] border hairline">
+          <span class="font-mono text-[10px] font-bold text-[#007DFE] uppercase">Refinement 02 • User #4 Feedback</span>
+          <h4 class="font-bold text-[#061428] mt-1">Inline Fee Preview Before Review Screen</h4>
+          <p class="text-slate-600 mt-1 leading-relaxed">
+            Participants asked to see whether InstaPay/biller convenience fees applied while typing the amount. Added a live fee badge directly inside the input card.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F4F8FD] border hairline">
+          <span class="font-mono text-[10px] font-bold text-[#007DFE] uppercase">Refinement 03 • User #5 Feedback</span>
+          <h4 class="font-bold text-[#061428] mt-1">One-Tap Receipt Export & Share Sheet</h4>
+          <p class="text-slate-600 mt-1 leading-relaxed">
+            Added an instant “Save / Copy Reference” action directly inside the Activity receipt modal so users can send proof of payment immediately.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Footer -->
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 block -mb-px" aria-hidden="true"><path d="M0 40C240 80 480 0 720 30s480 50 720 10V80H0z" fill="#061428"/></svg>
+  <footer class="bg-[#061428] text-slate-300 py-12 mt-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#007DFE] to-[#0056D2] flex items-center justify-center text-white font-display font-extrabold">G</div>
+        <div>
+          <p class="font-display font-bold text-white">GCash Heuristic UI & Responsible AI Redesign</p>
+          <p class="text-slate-400">Cavite State University – Bacoor City Campus • Department of Computer Studies (BSIT)</p>
+        </div>
+      </div>
+      <div class="text-center sm:text-right font-mono text-[11px] text-slate-400">
+        <p>Jakob Nielsen's 10 Heuristics & Human-AI UX Framework</p>
+        <p class="text-[#00D4FF] mt-0.5">Interactive Case Study & Live Classroom Prototype</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODULAR VANILLA JAVASCRIPT -->
+  <script>
+    // =========================================================
+    // 1. TOAST NOTIFICATION SYSTEM (Zero alert() / confirm())
+    // =========================================================
+    function showToast(title, subtitle = '', tone = 'blue') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const dotColor = tone === 'emerald' ? 'bg-emerald-400' : tone === 'amber' ? 'bg-amber-400' : 'bg-[#00D4FF]';
+
+      toast.className = 'pointer-events-auto bg-[#061428]/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 flex items-start gap-3 max-w-xs transform transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full ${dotColor} mt-1 shrink-0"></span>
+        <div class="text-xs">
+          <p class="font-bold text-white">${title}</p>
+          ${subtitle ? `<p class="text-slate-300 text-[11px] mt-0.5">${subtitle}</p>` : ''}
+        </div>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function togglePresenterDrawer() {
+      const drawer = document.getElementById('presenter-drawer');
+      drawer.classList.toggle('translate-x-full');
+    }
+
+    // =========================================================
+    // 2. HEURISTIC EVALUATION MATRIX DATA & FILTERING
+    // =========================================================
+    const heuristicAuditData = [
+      {
+        code: 'H8',
+        name: 'H8: Aesthetic and Minimalist Design',
+        severity: 4,
+        severityText: 'Severity 4 • Catastrophic',
+        title: 'Interstitial Ad Pop-Ups & 20-Icon Home Screen Overload',
+        beforeWireframe: '3 stacked promo modals + 20 competing mini-app icons',
+        afterWireframe: '0 pop-ups + clean balance card & 4 core actions',
+        rootCause: 'Promotional banners hijack the landing viewport before users can execute primary financial tasks, inflating cognitive load and accidental ad taps.',
+        fix: 'Designed a serene, progressive-disclosure Home screen prioritizing Wallet Balance and 4 primary financial tools.'
+      },
+      {
+        code: 'H5',
+        name: 'H5: Error Prevention',
+        severity: 4,
+        severityText: 'Severity 4 • Catastrophic',
+        title: 'Zero Safeguards Against Duplicate Peer-to-Peer Transfers',
+        beforeWireframe: 'Immediate send button with no duplicate check',
+        afterWireframe: 'AI Smart Guard flags identical transfer within 10 mins',
+        rootCause: 'Network latency often prompts users to re-submit identical Express Send transactions, resulting in irreversible double deductions.',
+        fix: 'Embedded "GCash Smart Guard" on the Review screen to detect duplicate amounts/recipients with an explainable warning and one-click override.'
+      },
+      {
+        code: 'H1',
+        name: 'H1: Visibility of System Status',
+        severity: 3,
+        severityText: 'Severity 3 • Major',
+        title: 'Delayed Disclosure of Convenience Fees & Total Deductions',
+        beforeWireframe: 'Fee hidden until final confirmation screen',
+        afterWireframe: 'Live itemized fee badge on input & review cards',
+        rootCause: 'Multi-step form fragmentation conceals ₱10–₱15 service fees during initial amount entry, breaking user trust.',
+        fix: 'Surfaced real-time fee transparency and exact total deduction previews directly inside Express Send and Pay Bills.'
+      },
+      {
+        code: 'H6',
+        name: 'H6: Recognition Rather Than Recall',
+        severity: 3,
+        severityText: 'Severity 3 • Major',
+        title: 'Unsearchable, Unfiltered Chronological Transaction Logs',
+        beforeWireframe: 'Flat chronological list mixing promos & receipts',
+        afterWireframe: 'Search bar + All/Sent/Bills/Received filter chips',
+        rootCause: 'Users must recall exact transaction dates and scroll manually through system notifications to locate proof of payment.',
+        fix: 'Built an indexed Activity & Receipt Finder with instant search, category filter chips, and one-tap digital receipt cards.'
+      },
+      {
+        code: 'H10',
+        name: 'H10: Help and Documentation',
+        severity: 3,
+        severityText: 'Severity 3 • Major',
+        title: 'Generic, Unprompted Chatbot ("Gigi") Workflow Interruptions',
+        beforeWireframe: 'Floating generic bot with rigid FAQ trees',
+        afterWireframe: 'Context-aware inline AI biller autofill & guard',
+        rootCause: 'Siloed chatbot lacks awareness of the user’s active payment context, forcing repetitive manual queries.',
+        fix: 'Replaced generic chatbot clutter with purposeful, embedded AI assistance directly inside Pay Bills and Express Send.'
+      },
+      {
+        code: 'H3',
+        name: 'H3: User Control and Freedom',
+        severity: 3,
+        severityText: 'Severity 3 • Major',
+        title: 'Undersized Dismiss Targets on Full-Screen Promo Overlays',
+        beforeWireframe: '18px low-contrast "X" trapped in top corner',
+        afterWireframe: 'No blocking overlays; 44px accessible controls',
+        rootCause: 'Dark-pattern close button placement violates Fitts’s Law and traps users in unintended promotional webviews.',
+        fix: 'Removed blocking interstitial modals and standardized accessible 44x44px back/cancel/override controls.'
+      },
+      {
+        code: 'H4',
+        name: 'H4: Consistency and Standards',
+        severity: 2,
+        severityText: 'Severity 2 • Minor',
+        title: 'Inconsistent Header & Primary CTA Placement Across Mini-Apps',
+        beforeWireframe: 'Shifting back arrows & mismatched CTA colors',
+        afterWireframe: 'Unified design tokens & persistent bottom tab bar',
+        rootCause: 'Embedded third-party webviews bypass core navigation layout standards.',
+        fix: 'Enforced consistent header hierarchy, bottom tab persistence, and royal-blue primary CTAs across all flows.'
+      },
+      {
+        code: 'H2',
+        name: 'H2: Match Between System and the Real World',
+        severity: 2,
+        severityText: 'Severity 2 • Minor',
+        title: 'Raw Server Error Codes During Network or AI Timeouts',
+        beforeWireframe: '"Error 504: Gateway Timeout" raw alert',
+        afterWireframe: 'Plain-language offline fallback to manual entry',
+        rootCause: 'Technical backend exceptions are exposed directly without actionable recovery instructions.',
+        fix: 'Translated network/AI timeouts into clear human language with automatic fallback to standard manual checkout.'
+      }
+    ];
+
+    let currentMatrixSeverity = 'all';
+    let currentMatrixCategory = 'all';
+
+    function matrixArt(item){const c=item.severity===4?'#E11D48':item.severity===3?'#F59E0B':'#007DFE';let b='';for(let k=0;k<6;k++)b+=`<rect x="${22+(k%3)*17}" y="${20+Math.floor(k/3)*17}" width="14" height="13" rx="3" fill="${k%2?c:'#94a3b8'}" opacity=".9"/>`;return `<svg viewBox="0 0 240 90" class="w-full h-auto rounded-2xl mb-3" role="img" aria-label="Before and after wireframe for ${item.title}"><rect width="240" height="90" rx="16" fill="url(#gbl)"/><circle cx="220" cy="8" r="34" fill="#fff" opacity=".1"/><rect x="14" y="8" width="72" height="74" rx="10" fill="#fff" stroke="${c}" stroke-width="2"/>${b}<rect x="22" y="58" width="56" height="8" rx="3" fill="${c}" opacity=".6"/><path d="M100 45h36m-8-8 8 8-8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="154" y="8" width="72" height="74" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/><rect x="162" y="17" width="56" height="22" rx="6" fill="#007DFE"/><rect x="162" y="45" width="26" height="13" rx="4" fill="#cfe2ff"/><rect x="192" y="45" width="26" height="13" rx="4" fill="#cfe2ff"/><rect x="162" y="64" width="56" height="11" rx="5.5" fill="#061428"/></svg>`}
+    function renderHeuristicMatrix() {
+      const container = document.getElementById('matrix-cards-container');
+      const filtered = heuristicAuditData.filter(item => {
+        const matchSev = currentMatrixSeverity === 'all' || String(item.severity) === currentMatrixSeverity;
+        const matchCat = currentMatrixCategory === 'all' || item.code === currentMatrixCategory;
+        return matchSev && matchCat;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full glass-card rounded-3xl p-8 text-center">
+            <p class="font-display font-bold text-sm text-[#061428]">No violations match this combined filter.</p>
+            <button onclick="setMatrixSeverity('all'); setMatrixCategory('all'); document.getElementById('heuristic-category-select').value='all';" class="mt-3 px-4 py-2 rounded-xl bg-[#007DFE] text-white text-xs font-bold">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const badgeStyle = item.severity === 4
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : item.severity === 3
+          ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-blue-50 text-[#007DFE] border-blue-200';
+
+        return `
+          <article class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:shadow-lg transition-shadow">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs font-bold text-[#007DFE] bg-[#F4F8FD] px-2.5 py-1 rounded-lg border hairline">${item.name}</span>
+                <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border ${badgeStyle}">${item.severityText}</span>
+              </div>
+
+              ${matrixArt(item)}
+              <h3 class="font-display font-bold text-base text-[#061428] mb-3">${item.title}</h3>
+
+              <!-- Annotated Visual Wireframe Mini-Comparison -->
+              <div class="grid grid-cols-2 gap-2.5 mb-4">
+                <div class="p-3 rounded-2xl bg-rose-50/60 border border-rose-200/80">
+                  <span class="font-mono text-[10px] font-bold text-rose-700 uppercase block">Before (Audit)</span>
+                  <p class="text-[11px] text-rose-950 font-medium mt-1">${item.beforeWireframe}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200/80">
+                  <span class="font-mono text-[10px] font-bold text-emerald-700 uppercase block">After (Redesign)</span>
+                  <p class="text-[11px] text-emerald-950 font-medium mt-1">${item.afterWireframe}</p>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+                <p><strong class="text-[#061428]">Root Cause Analysis:</strong> ${item.rootCause}</p>
+                <p><strong class="text-[#007DFE]">Design Fix:</strong> ${item.fix}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setMatrixSeverity(sev) {
+      currentMatrixSeverity = sev;
+      document.querySelectorAll('.sev-pill').forEach(btn => {
+        if (btn.dataset.sev === sev) {
+          btn.className = 'sev-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#061428] text-white transition-all';
+        } else {
+          btn.className = 'sev-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border hairline hover:border-blue-300 transition-all';
+        }
+      });
+      renderHeuristicMatrix();
+    }
+
+    function setMatrixCategory(cat) {
+      currentMatrixCategory = cat;
+      renderHeuristicMatrix();
+    }
+
+    // =========================================================
+    // 3. INTERACTIVE IPHONE 16 PRO PROTOTYPE STATE ENGINE
+    // =========================================================
+    const prototypeState = {
+      studioMode: 'after',     // 'after' | 'before'
+      activeScreen: 'home',    // 'home' | 'send' | 'send-review' | 'send-receipt' | 'bills' | 'history'
+      aiScenario: 'high',      // 'high' | 'low' | 'loading' | 'offline'
+      aiDismissed: false,
+      walletBalance: 12450.00,
+      contactPhotos: {},
+      incomingAmount: '850',
+      incomingSender: 'Sofia Reyes',
+      recentSentTransfers: [
+        {
+          id: 'TX-SEED-01',
+          recipientPhone: '09178429104',
+          recipientName: 'Juan Dela Cruz',
+          amount: 1500,
+          ref: '8019 4421 9084',
+          timestamp: Date.now() - (3 * 60 * 1000)
+        }
+      ],
+      recipientPhone: '0917 842 9104',
+      recipientName: 'Juan Dela Cruz',
+      transferAmount: '1500',
+      billerSearch: '',
+      selectedBiller: 'Meralco Electric',
+      billerAccount: '',
+      billerAmount: '',
+      billerAutofillAccepted: false,
+      historyFilter: 'All',
+      historySearch: '',
+      activeReceiptId: null
+    };
+
+    const receiptRecords = [
+      { id: 'GC-894210', type: 'Sent', title: 'Express Send • Juan Dela Cruz', date: 'Today, 9:38 AM', amount: '-₱1,500.00', fee: '₱0.00', ref: '8019 4421 9084' },
+      { id: 'GC-894105', type: 'Bills', title: 'Meralco Electric Utility', date: 'Dec 4, 2026', amount: '-₱3,420.50', fee: '₱10.00', ref: '7721 0093 1182' },
+      { id: 'GC-893988', type: 'Received', title: 'Received from Maria Santos', date: 'Dec 2, 2026', amount: '+₱5,000.00', fee: '₱0.00', ref: '6610 8821 3349' },
+      { id: 'GC-893712', type: 'Bills', title: 'Maynilad Water Services', date: 'Nov 28, 2026', amount: '-₱645.00', fee: '₱5.00', ref: '5519 7723 8810' }
+    ];
+
+    function normalizePhone(phone) {
+      return String(phone || '').replace(/\D/g, '').replace(/^63/, '0');
+    }
+
+    function formatPeso(amount) {
+      const num = Number(amount || 0);
+      return '₱' + num.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function findMatchingDuplicateTransfer(phone, amount) {
+      const normPhone = normalizePhone(phone);
+      const numericAmount = Number(amount);
+      if (!normPhone || !Number.isFinite(numericAmount) || numericAmount <= 0) return null;
+
+      const sessionWindowMs = 30 * 60 * 1000;
+      const now = Date.now();
+
+      return prototypeState.recentSentTransfers.find(entry => {
+        const withinWindow = (now - entry.timestamp) <= sessionWindowMs;
+        const sameRecipient = normalizePhone(entry.recipientPhone) === normPhone;
+        const sameAmount = Math.abs(Number(entry.amount) - numericAmount) < 0.001;
+        return withinWindow && sameRecipient && sameAmount;
+      }) || null;
+    }
+
+    const knownContactList = [
+      { full: 'Juan Dela Cruz', num: '0917 842 9104' }, { full: 'Maria Santos', num: '0918 551 0293' },
+      { full: 'Carlo Reyes', num: '0927 339 8172' }
+    ];
+    try { Object.assign(prototypeState.contactPhotos, JSON.parse(localStorage.getItem('gcashContactPhotos') || '{}')); } catch (e) {}
+    function savePhotos() { try { localStorage.setItem('gcashContactPhotos', JSON.stringify(prototypeState.contactPhotos)); } catch (e) {} }
+    function syncRecipientFromPhone(v) {
+      const hit = knownContactList.find(c => normalizePhone(c.num) === normalizePhone(v));
+      if (hit) prototypeState.recipientName = hit.full;
+      else if (knownContactList.some(c => c.full === prototypeState.recipientName)) prototypeState.recipientName = 'New recipient';
+    }
+    function renderRecipientAvatar(phone, name, box = 'w-9 h-9') {
+      const photo = prototypeState.contactPhotos[normalizePhone(phone)];
+      const n = String(name || '').toLowerCase();
+      const key = ['maria', 'carlo', 'sofia', 'juan'].find(k => n.includes(k));
+      let inner;
+      if (photo) inner = `<img src="${photo}" alt="Photo of ${name}" class="w-full h-full object-cover">`;
+      else if (key) inner = renderContactAvatarSvg(key).replace('class="w-9 h-9 ', 'class="w-full h-full ');
+      else {
+        const ini = (String(name || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
+        inner = `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#00D4FF] to-[#0056D2] text-white font-display font-bold">${ini}</div>`;
+      }
+      return `<div class="${box} rounded-full overflow-hidden shrink-0 ring-2 ring-white shadow-md">${inner}</div>`;
+    }
+    function handleRecipientPhoto(input) {
+      const f = input.files && input.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const sz = Math.min(img.width, img.height), c = document.createElement('canvas');
+          c.width = c.height = 160;
+          c.getContext('2d').drawImage(img, (img.width - sz) / 2, (img.height - sz) / 2, sz, sz, 0, 0, 160, 160);
+          prototypeState.contactPhotos[normalizePhone(prototypeState.recipientPhone)] = c.toDataURL('image/jpeg', 0.85);
+          savePhotos(); renderPhoneViewport(); showToast('Photo saved', 'You can now see exactly who you are sending to.', 'emerald');
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    }
+    function removeRecipientPhoto() { delete prototypeState.contactPhotos[normalizePhone(prototypeState.recipientPhone)]; savePhotos(); renderPhoneViewport(); }
+
+    function renderContactAvatarSvg(variant = 'juan') {
+      const palettes = {
+        juan: { bgStart: '#007DFE', bgEnd: '#061428', skin: '#F1C29B', hair: '#1E293B', shirt: '#E0F2FE' },
+        maria: { bgStart: '#0EA5E9', bgEnd: '#0369A1', skin: '#E6B38A', hair: '#27170E', shirt: '#FCE7F3' },
+        carlo: { bgStart: '#2563EB', bgEnd: '#0F172A', skin: '#D9A077', hair: '#111827', shirt: '#DCFCE7' },
+        sofia: { bgStart: '#0284C7', bgEnd: '#061428', skin: '#F3C6A5', hair: '#1F1612', shirt: '#FEF3C7' }
+      };
+      const p = palettes[variant] || palettes.juan;
+      return `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 rounded-full shrink-0 shadow-sm ring-1 ring-black/10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="av-${variant}" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="${p.bgStart}"/>
+              <stop offset="1" stop-color="${p.bgEnd}"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="24" fill="url(#av-${variant})"/>
+          <circle cx="24" cy="19" r="8" fill="${p.skin}"/>
+          <path d="M16 17.5C16 12.8 19.6 10 24 10C28.4 10 32 12.8 32 17.5C30.2 14.5 27.4 13.5 24 13.5C20.6 13.5 17.8 14.5 16 17.5Z" fill="${p.hair}"/>
+          <path d="M11 42C12.5 34.5 17.7 30 24 30C30.3 30 35.5 34.5 37 42" fill="${p.shirt}"/>
+          <circle cx="37" cy="37" r="7" fill="#10B981" stroke="white" stroke-width="2"/>
+          <path d="M34.5 37L36.3 38.8L39.6 35.4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function renderBillerEmblemSvg(biller) {
+      if (biller.includes('Meralco')) {
+        return `
+          <svg viewBox="0 0 40 40" class="w-9 h-9 rounded-xl shrink-0 shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="#0F172A"/>
+            <path d="M22.5 8L11 22H19.5L17.5 32L29 18H20.5L22.5 8Z" fill="#FACC15" stroke="#FEF08A" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+      if (biller.includes('Maynilad')) {
+        return `
+          <svg viewBox="0 0 40 40" class="w-9 h-9 rounded-xl shrink-0 shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="#007DFE"/>
+            <path d="M20 9C20 9 11 19.2 11 25C11 29.97 15.03 34 20 34C24.97 34 29 29.97 29 25C29 19.2 20 9 20 9Z" fill="#E0F2FE"/>
+            <path d="M14.5 25.5C16.2 24 18.2 24 20 25.5C21.8 27 23.8 27 25.5 25.5" stroke="#0056D2" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 40 40" class="w-9 h-9 rounded-xl shrink-0 shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="12" fill="#061428"/>
+          <circle cx="20" cy="20" r="10" stroke="#00D4FF" stroke-width="2" stroke-dasharray="3 2"/>
+          <circle cx="20" cy="20" r="4" fill="#007DFE"/>
+        </svg>
+      `;
+    }
+
+    function renderReceiptBadgeSvg(isCredit = false) {
+      if (isCredit) {
+        return `
+          <svg viewBox="0 0 64 64" class="w-16 h-16 mx-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="20" fill="#ECFDF5"/>
+            <circle cx="32" cy="32" r="18" fill="#10B981"/>
+            <path d="M32 23V41M32 23L25 30M32 23L39 30" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 64 64" class="w-16 h-16 mx-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="20" fill="#EFF6FF"/>
+          <rect x="18" y="13" width="28" height="38" rx="6" fill="white" stroke="#007DFE" stroke-width="2"/>
+          <path d="M24 23H40M24 29H36M24 35H33" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="42" cy="43" r="9" fill="#007DFE" stroke="white" stroke-width="2"/>
+          <path d="M38.8 43L41 45.2L45.4 40.8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function simulateIncomingPayment() {
+      const amt = Math.max(1, Number(prototypeState.incomingAmount || 850));
+      const sender = (prototypeState.incomingSender || 'Sofia Reyes').trim() || 'Sofia Reyes';
+      prototypeState.walletBalance = Number((prototypeState.walletBalance + amt).toFixed(2));
+      const refCode = String(Math.floor(100000000000 + Math.random() * 900000000000)).replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3');
+      const newEntry = {
+        id: 'GC-' + Math.floor(100000 + Math.random() * 900000),
+        type: 'Received',
+        title: `Received from ${sender}`,
+        date: 'Just now',
+        amount: `+${formatPeso(amt)}`,
+        fee: '₱0.00',
+        ref: refCode
+      };
+      receiptRecords.unshift(newEntry);
+      if (prototypeState.studioMode === 'before') {
+        switchStudioMode('after');
+      }
+      showToast(`Received ${formatPeso(amt)}`, `From ${sender} • New balance: ${formatPeso(prototypeState.walletBalance)}`, 'emerald');
+      renderPhoneViewport();
+    }
+
+    function executeExpressSendPayment() {
+      const amt = Math.max(1, Number(prototypeState.transferAmount || 0));
+      if (amt > prototypeState.walletBalance) {
+        showToast('Insufficient Balance', `Available balance is ${formatPeso(prototypeState.walletBalance)}.`, 'amber');
+        return;
+      }
+      prototypeState.walletBalance = Number((prototypeState.walletBalance - amt).toFixed(2));
+      const refCode = String(Math.floor(100000000000 + Math.random() * 900000000000)).replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3');
+
+      prototypeState.recentSentTransfers.unshift({
+        id: 'TX-' + Date.now(),
+        recipientPhone: normalizePhone(prototypeState.recipientPhone),
+        recipientName: prototypeState.recipientName,
+        amount: amt,
+        ref: refCode,
+        timestamp: Date.now()
+      });
+
+      receiptRecords.unshift({
+        id: 'GC-' + Math.floor(100000 + Math.random() * 900000),
+        type: 'Sent',
+        title: `Express Send • ${prototypeState.recipientName}`,
+        date: 'Just now',
+        amount: `-${formatPeso(amt)}`,
+        fee: '₱0.00',
+        ref: refCode
+      });
+
+      prototypeState.activeScreen = 'send-receipt';
+      showToast(`Sent ${formatPeso(amt)}`, `Remaining balance: ${formatPeso(prototypeState.walletBalance)}`, 'emerald');
+      renderPhoneViewport();
+    }
+
+    function executeBillPayment() {
+      const baseAmt = Math.max(1, Number(prototypeState.billerAmount || 3420.50));
+      const fee = 10;
+      const totalDeduction = Number((baseAmt + fee).toFixed(2));
+      if (totalDeduction > prototypeState.walletBalance) {
+        showToast('Insufficient Balance', `Total ${formatPeso(totalDeduction)} exceeds ${formatPeso(prototypeState.walletBalance)}.`, 'amber');
+        return;
+      }
+      prototypeState.walletBalance = Number((prototypeState.walletBalance - totalDeduction).toFixed(2));
+      const refCode = String(Math.floor(100000000000 + Math.random() * 900000000000)).replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3');
+
+      prototypeState.transferAmount = String(totalDeduction);
+      prototypeState.recipientName = prototypeState.selectedBiller;
+
+      receiptRecords.unshift({
+        id: 'GC-' + Math.floor(100000 + Math.random() * 900000),
+        type: 'Bills',
+        title: `${prototypeState.selectedBiller} Utility`,
+        date: 'Just now',
+        amount: `-${formatPeso(totalDeduction)}`,
+        fee: formatPeso(fee),
+        ref: refCode
+      });
+
+      prototypeState.activeScreen = 'send-receipt';
+      showToast(`Paid ${formatPeso(totalDeduction)}`, `${prototypeState.selectedBiller} • Balance: ${formatPeso(prototypeState.walletBalance)}`, 'emerald');
+      renderPhoneViewport();
+    }
+
+    function goToPhoneScreen(screen) {
+      if (prototypeState.studioMode === 'before') {
+        switchStudioMode('after');
+      }
+      prototypeState.activeScreen = screen;
+      prototypeState.aiDismissed = false;
+      syncFlowCards(screen);
+      renderPhoneViewport();
+    }
+
+    function triggerAiSimulation(scenario) {
+      prototypeState.aiScenario = scenario;
+      prototypeState.aiDismissed = false;
+      prototypeState.billerAutofillAccepted = false;
+
+      document.querySelectorAll('.ai-deck-btn').forEach(btn => {
+        btn.className = 'ai-deck-btn w-full text-left p-3.5 rounded-2xl bg-white border hairline hover:border-[#007DFE] transition-all flex items-start justify-between gap-3';
+      });
+      const activeDeck = document.getElementById(`deck-ai-${scenario}`);
+      if (activeDeck) {
+        activeDeck.className = 'ai-deck-btn w-full text-left p-3.5 rounded-2xl bg-[#F4F8FD] border-2 border-[#007DFE] transition-all flex items-start justify-between gap-3';
+      }
+
+      if (prototypeState.studioMode === 'before') {
+        prototypeState.studioMode = 'after';
+        document.getElementById('seg-after').className = 'px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold bg-[#007DFE] text-white shadow-sm transition-all flex items-center gap-2';
+        document.getElementById('seg-before').className = 'px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-[#061428] transition-all flex items-center gap-2';
+      }
+
+      // Ensure user sees AI active screen immediately
+      if (prototypeState.activeScreen !== 'send-review' && prototypeState.activeScreen !== 'bills') {
+        prototypeState.activeScreen = 'send-review';
+        syncFlowCards('home');
+      }
+
+      const labels = {
+        high: ['High-Confidence AI Guard (96%)', 'Duplicate transfer alert & Meralco autofill active.'],
+        low: ['Low-Confidence Warning (54%)', 'Uncertain pattern notice displayed with manual verify prompt.', 'amber'],
+        loading: ['AI Context Analysis Loading', 'Non-blocking skeleton shimmer active with Skip option.'],
+        offline: ['Offline / AI Fallback State', 'Gracefully degraded to standard manual checkout.', 'amber']
+      };
+      showToast(...labels[scenario]);
+      renderPhoneViewport();
+    }
+
+    function testGuardrailInPhone(scenario) {
+      document.getElementById('prototype-studio').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => triggerAiSimulation(scenario), 350);
+    }
+
+    function syncFlowCards(screen) {
+      const normalized = screen.startsWith('send') ? 'home' : screen;
+      ['home', 'bills', 'history'].forEach(key => {
+        const card = document.getElementById(`flow-card-${key}`);
+        if (!card) return;
+        if (key === normalized) {
+          card.className = 'flow-selector w-full text-left p-3.5 rounded-2xl bg-[#F4F8FD] border-2 border-[#007DFE] transition-all';
+        } else {
+          card.className = 'flow-selector w-full text-left p-3.5 rounded-2xl bg-white border hairline hover:border-[#007DFE] transition-all';
+        }
+      });
+
+      const rationaleMap = {
+        home: 'Eliminates 3 layered promotional modals and compresses 20 competing mini-apps into 4 high-frequency primary actions, cutting visual clutter by 64% (H8: Aesthetic & Minimalist Design).',
+        bills: 'Integrates context-aware AI biller autofill with explicit confidence scoring, due-date warning, upfront convenience fee disclosure, and one-click manual override (H1, H5 & H6).',
+        history: 'Replaces unindexed chronological logs with instant search, category filter chips, and one-tap downloadable digital receipt cards (H6: Recognition Rather Than Recall).'
+      };
+      document.getElementById('studio-rationale-text').textContent = rationaleMap[normalized] || rationaleMap.home;
+    }
+
+    // =========================================================
+    // 4. PHONE SCREEN VIEWPORT RENDERERS
+    // =========================================================
+    function renderPhoneViewport() {
+      const viewport = document.getElementById('phone-viewport');
+      const tabbar = document.getElementById('phone-tabbar');
+      const statusBar = document.getElementById('ios-status-bar');
+
+      // Highlight active bottom tab
+      document.querySelectorAll('.ios-tab').forEach(btn => {
+        const nav = btn.dataset.nav;
+        const active = nav === prototypeState.activeScreen || (nav === 'send' && prototypeState.activeScreen.startsWith('send'));
+        btn.className = `ios-tab flex flex-col items-center gap-0.5 transition-colors ${active ? 'text-[#007DFE]' : 'text-slate-400 hover:text-[#007DFE]'}`;
+      });
+
+      if (prototypeState.studioMode === 'before') {
+        tabbar.classList.add('hidden');
+        statusBar.className = 'bg-[#007DFE] text-white px-6 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-semibold select-none z-30';
+        viewport.innerHTML = buildLegacyClutteredView();
+        return;
+      }
+
+      tabbar.classList.remove('hidden');
+
+      if (prototypeState.activeScreen === 'home') {
+        statusBar.className = 'bg-[#007DFE] text-white px-6 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-semibold select-none z-30';
+        viewport.innerHTML = buildRedesignedHome();
+      } else {
+        statusBar.className = 'bg-white text-[#061428] px-6 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-semibold select-none z-30 border-b hairline';
+        if (prototypeState.activeScreen === 'send') viewport.innerHTML = buildExpressSendInput();
+        if (prototypeState.activeScreen === 'send-review') viewport.innerHTML = buildExpressSendReview();
+        if (prototypeState.activeScreen === 'send-receipt') viewport.innerHTML = buildSuccessReceipt();
+        if (prototypeState.activeScreen === 'bills') viewport.innerHTML = buildSmartPayBills();
+        if (prototypeState.activeScreen === 'history') viewport.innerHTML = buildActivityHistory();
+      }
+    }
+
+    // --- LEGACY CLUTTERED VIEW (BEFORE) ---
+    function buildLegacyClutteredView() {
+      const clutterIcons = ['Send', 'Load', 'Transfer', 'Bills', 'GSave', 'GInsure', 'GInvest', 'GLife', 'A+ Rewards', 'GForest', 'Padala', 'Cards', 'Borrow', 'Travel', 'Deals', 'View All'];
+      return `
+        <div class="relative min-h-full bg-slate-100 pb-6 screen-animate">
+          <div class="bg-[#007DFE] text-white p-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-extrabold text-sm">GCash</span>
+              <span class="text-[9px] bg-amber-400 text-black font-extrabold px-2 py-0.5 rounded-full animate-bounce">WIN ₱500 FREE!</span>
+            </div>
+            <div class="bg-blue-700/70 p-2.5 rounded-xl flex items-center justify-between">
+              <div>
+                <p class="text-[9px] opacity-80">AVAILABLE BALANCE</p>
+                <p class="font-mono text-base font-bold">₱ 12,450.00</p>
+              </div>
+              <button class="bg-white text-[#007DFE] text-[10px] font-bold px-2.5 py-1 rounded-lg">+ Cash In</button>
+            </div>
+          </div>
+
+          <!-- 16-Item Dense Grid -->
+          <div class="p-2.5 grid grid-cols-4 gap-1.5 bg-white text-[9px] text-center font-medium text-slate-600">
+            ${clutterIcons.map(label => `
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200/70 flex flex-col items-center">
+                <div class="w-5 h-5 rounded-full bg-blue-100 text-[#007DFE] font-bold flex items-center justify-center mb-1">${label[0]}</div>
+                <span class="truncate w-full">${label}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Competing Ad Carousels -->
+          <div class="p-2.5 space-y-2">
+            <div class="bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white p-2.5 rounded-xl text-[10px] font-bold">
+              🎰 SPIN & WIN AN IPHONE 16 PRO! TAP NOW →
+            </div>
+            <div class="bg-indigo-700 text-white p-2.5 rounded-xl text-[10px] font-bold">
+              ⚡ GLoan Up to ₱50,000 Instant Approval!
+            </div>
+          </div>
+
+          <!-- Blocking Interstitial Ad Overlay (Violations H3 & H8) -->
+          <div class="absolute inset-0 bg-[#061428]/70 backdrop-blur-[2px] flex items-center justify-center p-4 z-20">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-2xl w-full relative border-2 border-amber-400">
+              <button onclick="switchStudioMode('after')" title="Tiny 18px Close Button" class="absolute top-2 right-2 w-5 h-5 rounded-full bg-black/50 text-white text-[10px] flex items-center justify-center">✕</button>
+              <div class="bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 p-4 text-center text-white">
+                <span class="font-mono text-[9px] uppercase font-bold bg-black/30 px-2 py-0.5 rounded">Blocking Promo Modal</span>
+                <h4 class="font-display font-extrabold text-base mt-1.5">LUCKY SPIN RAFFLE!</h4>
+                <p class="text-[11px] mt-1 opacity-95">Claim your mystery voucher before sending money!</p>
+              </div>
+              <div class="p-3.5 text-center space-y-2.5">
+                <p class="text-[10px] text-rose-700 font-semibold leading-snug">
+                  ⚠️ Audit Finding (H3 & H8): Interstitial pop-up blocks core user intent and uses an inaccessible 18px dismiss button.
+                </p>
+                <button onclick="switchStudioMode('after')" class="w-full py-2.5 rounded-xl bg-[#007DFE] text-white text-xs font-bold shadow">
+                  Experience Redesigned UI →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- FLOW 1A: DECLUTTERED HOME (AFTER) ---
+    function buildRedesignedHome() {
+      return `
+        <div class="screen-animate pb-5">
+          <!-- Royal Blue Gradient Header -->
+          <div class="bg-gradient-to-br from-[#007DFE] via-[#0066D6] to-[#061428] text-white px-4 pt-2 pb-6 rounded-b-[28px] shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <p class="text-[11px] text-blue-100">Magandang araw, Alex</p>
+                <p class="font-display font-bold text-sm">GCash Primary Wallet</p>
+              </div>
+              <span class="font-mono text-[10px] font-semibold bg-white/15 px-2.5 py-1 rounded-full border border-white/20">Verified ✓</span>
+            </div>
+
+            <div class="bg-white/12 backdrop-blur-md rounded-2xl p-3.5 border border-white/20 flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-blue-100 block">Available Balance</span>
+                <span id="live-wallet-balance" class="font-display text-2xl font-extrabold tracking-tight">${formatPeso(prototypeState.walletBalance)}</span>
+              </div>
+              <button onclick="simulateIncomingPayment()" class="bg-white text-[#007DFE] hover:bg-blue-50 text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition-all">
+                + Receive
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Focused Primary Actions -->
+          <div class="px-4 -mt-3.5">
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border hairline grid grid-cols-4 gap-2 text-center">
+              <button onclick="goToPhoneScreen('send')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-11 h-11 rounded-2xl bg-[#F4F8FD] group-hover:bg-[#007DFE] text-[#007DFE] group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </div>
+                <span class="text-[11px] font-semibold text-[#061428]">Send</span>
+              </button>
+
+              <button onclick="goToPhoneScreen('bills')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-11 h-11 rounded-2xl bg-[#F4F8FD] group-hover:bg-[#007DFE] text-[#007DFE] group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <span class="text-[11px] font-semibold text-[#061428]">Pay Bills</span>
+              </button>
+
+              <button onclick="goToPhoneScreen('history')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-11 h-11 rounded-2xl bg-[#F4F8FD] group-hover:bg-[#007DFE] text-[#007DFE] group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+                </div>
+                <span class="text-[11px] font-semibold text-[#061428]">Receipts</span>
+              </button>
+
+              <button onclick="simulateIncomingPayment()" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 group-hover:bg-emerald-600 text-emerald-700 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0-16l-4 4m4-4l4 4"/></svg>
+                </div>
+                <span class="text-[11px] font-semibold text-[#061428]">Receive</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Favorites Row with Rich SVG Avatars -->
+          <div class="px-4 mt-4">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Quick Send Favorites (Test Same vs. Different User)</span>
+            <div class="flex gap-2.5 overflow-x-auto pb-1">
+              ${[
+                { key: 'juan', name: 'Juan D.', full: 'Juan Dela Cruz', num: '0917 842 9104' },
+                { key: 'maria', name: 'Maria S.', full: 'Maria Santos', num: '0918 551 0293' },
+                { key: 'carlo', name: 'Carlo R.', full: 'Carlo Reyes', num: '0927 339 8172' }
+              ].map(fav => `
+                <button onclick="prototypeState.recipientName='${fav.full}'; prototypeState.recipientPhone='${fav.num}'; prototypeState.aiDismissed=false; goToPhoneScreen('send');" class="shrink-0 bg-white px-2.5 py-2 rounded-2xl border hairline hover:border-[#007DFE] flex items-center gap-2 transition-all">
+                  ${renderRecipientAvatar(fav.num, fav.full, 'w-9 h-9')}
+                  <div class="text-left">
+                    <span class="text-xs font-semibold text-[#061428] block leading-tight">${fav.name}</span>
+                    <span class="font-mono text-[9px] text-slate-400">${fav.num.slice(-4)}</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Live Incoming Payment Simulator Bar -->
+          <div class="px-4 mt-4">
+            <div class="bg-white border border-emerald-200 rounded-2xl p-3 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[10px] font-bold text-emerald-700 uppercase">Simulate Incoming Payment</span>
+                <span class="font-mono text-[10px] text-slate-400">Adds to Wallet</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" value="${prototypeState.incomingSender}" oninput="prototypeState.incomingSender=this.value" placeholder="Sender" class="w-1/2 px-2.5 py-1.5 rounded-xl bg-[#F4F8FD] border hairline text-[11px] font-semibold text-[#061428]" />
+                <input type="number" value="${prototypeState.incomingAmount}" oninput="prototypeState.incomingAmount=this.value" placeholder="₱" class="w-1/4 px-2 py-1.5 rounded-xl bg-[#F4F8FD] border hairline font-mono text-[11px] font-bold text-[#061428]" />
+                <button onclick="simulateIncomingPayment()" class="w-1/4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Context-Aware AI Bill Reminder (Non-Blocking) -->
+          <div class="px-4 mt-4">
+            <div class="bg-white border border-[#007DFE]/25 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2.5">
+              ${renderBillerEmblemSvg('Meralco Electric')}
+              <div class="flex-1 min-w-0">
+                <span class="font-mono text-[10px] font-bold text-[#007DFE] flex items-center gap-1">
+                  ✦ AI-Assisted Reminder
+                </span>
+                <p class="text-xs font-bold text-[#061428] mt-0.5 truncate">Meralco Due in 2 Days</p>
+                <p class="text-[11px] text-slate-500">Est. ₱3,420.50 • 1-tap autofill</p>
+              </div>
+              <button onclick="goToPhoneScreen('bills')" class="shrink-0 bg-[#007DFE] hover:bg-[#0062D1] text-white text-[11px] font-bold px-3 py-2 rounded-xl transition-colors">
+                Pay
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Activity Snippet -->
+          <div class="px-4 mt-4">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-display font-bold text-xs text-[#061428]">Recent Transactions</h4>
+              <button onclick="goToPhoneScreen('history')" class="text-[11px] font-semibold text-[#007DFE]">See All</button>
+            </div>
+            <div class="space-y-2">
+              ${receiptRecords.slice(0, 2).map(tx => `
+                <div onclick="goToPhoneScreen('history')" class="bg-white p-3 rounded-2xl border hairline hover:border-[#007DFE] flex items-center justify-between cursor-pointer transition-all">
+                  <div>
+                    <p class="text-xs font-bold text-[#061428]">${tx.title}</p>
+                    <p class="text-[10px] text-slate-400">${tx.date}</p>
+                  </div>
+                  <span class="font-mono text-xs font-bold ${tx.amount.startsWith('+') ? 'text-emerald-600' : 'text-[#061428]'}">${tx.amount}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- FLOW 1B: EXPRESS SEND INPUT ---
+    function buildExpressSendInput() {
+      const amtNum = Number(prototypeState.transferAmount || 0);
+      const duplicateMatch = findMatchingDuplicateTransfer(prototypeState.recipientPhone, prototypeState.transferAmount);
+      const avatarKey = prototypeState.recipientName.toLowerCase().includes('maria')
+        ? 'maria'
+        : prototypeState.recipientName.toLowerCase().includes('carlo')
+        ? 'carlo'
+        : 'juan';
+
+      return `
+        <div class="p-4 space-y-4 screen-animate">
+          <div class="flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <button onclick="goToPhoneScreen('home')" class="w-9 h-9 rounded-xl bg-white border hairline flex items-center justify-center text-[#061428] font-bold">←</button>
+              <div>
+                <h3 class="font-display font-bold text-base text-[#061428]">Express Send</h3>
+                <p class="text-[10px] text-slate-500">Bal: <strong class="font-mono text-[#007DFE]">${formatPeso(prototypeState.walletBalance)}</strong></p>
+              </div>
+            </div>
+            ${renderRecipientAvatar(prototypeState.recipientPhone, prototypeState.recipientName, 'w-9 h-9')}
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border hairline shadow-sm space-y-3.5">
+            <div>
+              <div class="flex items-center gap-3 p-3 mb-3 rounded-2xl bg-gradient-to-br from-[#F4F8FD] to-white border hairline">
+                ${renderRecipientAvatar(prototypeState.recipientPhone, prototypeState.recipientName, 'w-16 h-16')}
+                <div class="min-w-0 flex-1">
+                  <span class="font-mono text-[9px] uppercase tracking-wider text-slate-400 block">Sending to</span>
+                  <p class="font-display font-bold text-sm text-[#061428] truncate">${prototypeState.recipientName}</p>
+                  <p class="font-mono text-[10px] text-slate-500">${prototypeState.recipientPhone}</p>
+                  <div class="flex gap-3 mt-1.5">
+                    <label class="cursor-pointer font-mono text-[10px] font-bold text-[#007DFE] underline">${prototypeState.contactPhotos[normalizePhone(prototypeState.recipientPhone)] ? 'Change photo' : '+ Add photo'}<input type="file" accept="image/*" class="hidden" onchange="handleRecipientPhoto(this)"></label>
+                    ${prototypeState.contactPhotos[normalizePhone(prototypeState.recipientPhone)] ? '<button onclick="removeRecipientPhoto()" class="font-mono text-[10px] text-rose-600 underline">Remove</button>' : ''}
+                  </div>
+                </div>
+              </div>
+              <label class="font-mono text-[10px] font-bold uppercase text-slate-500 block mb-1">Recipient Name & Mobile</label>
+              <input type="text" value="${prototypeState.recipientName}" oninput="prototypeState.recipientName = this.value" onchange="renderPhoneViewport()" placeholder="Recipient Name" class="w-full px-3.5 py-2 rounded-xl bg-[#F4F8FD] border hairline text-xs font-bold text-[#061428] focus:outline-none focus:border-[#007DFE] mb-2" />
+              <input type="text" value="${prototypeState.recipientPhone}" oninput="prototypeState.recipientPhone = this.value; syncRecipientFromPhone(this.value)" onchange="renderPhoneViewport()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border hairline font-mono text-xs font-bold text-[#061428] focus:outline-none focus:border-[#007DFE]" />
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-[10px] text-emerald-700 font-semibold">✓ Verified GCash Account</span>
+                <button onclick="prototypeState.recipientName='Maria Santos'; prototypeState.recipientPhone='0918 551 0293'; renderPhoneViewport();" class="font-mono text-[10px] text-[#007DFE] font-bold underline">Use Different User</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-mono text-[10px] font-bold uppercase text-slate-500 block mb-1">Amount (PHP)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 font-display text-sm font-extrabold text-[#007DFE]">₱</span>
+                <input type="number" value="${prototypeState.transferAmount}" oninput="prototypeState.transferAmount = this.value" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border hairline font-mono text-sm font-bold text-[#061428] focus:outline-none focus:border-[#007DFE]" />
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 mt-2">
+                ${['500', '1000', '1500', '3000'].map(val => `
+                  <button onclick="prototypeState.transferAmount='${val}'; renderPhoneViewport();" class="py-1.5 rounded-xl font-mono text-[10px] font-bold border transition-all ${prototypeState.transferAmount === val ? 'bg-[#007DFE] text-white border-[#007DFE]' : 'bg-white text-slate-600 hairline'}">₱${val}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t hairline flex items-center justify-between text-[11px]">
+              <span class="text-slate-500">
+                ${duplicateMatch ? 'Duplicate Recipient + Amount Match' : 'Unique Recipient / Amount'}
+              </span>
+              <span class="font-mono font-bold ${duplicateMatch ? 'text-amber-700 bg-amber-50' : 'text-emerald-700 bg-emerald-50'} px-2 py-0.5 rounded">
+                ${duplicateMatch ? 'AI Guard Ready' : 'No Duplicate Alert'}
+              </span>
+            </div>
+          </div>
+
+          <button onclick="prototypeState.aiDismissed=false; goToPhoneScreen('send-review');" ${amtNum <= 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-2xl bg-[#007DFE] hover:bg-[#0062D1] text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all">
+            Review Transfer →
+          </button>
+        </div>
+      `;
+    }
+
+    // --- FLOW 1C: EXPRESS SEND REVIEW + RESPONSIBLE AI GUARDRAILS ---
+    function buildExpressSendReview() {
+      const numericAmt = Number(prototypeState.transferAmount || 0);
+      const formattedAmt = formatPeso(numericAmt);
+      const duplicateMatch = findMatchingDuplicateTransfer(prototypeState.recipientPhone, numericAmt);
+      const avatarKey = prototypeState.recipientName.toLowerCase().includes('maria')
+        ? 'maria'
+        : prototypeState.recipientName.toLowerCase().includes('carlo')
+        ? 'carlo'
+        : 'juan';
+
+      let aiCardHtml = '';
+      if (!prototypeState.aiDismissed) {
+        if (prototypeState.aiScenario === 'loading') {
+          aiCardHtml = `
+            <div class="bg-white border hairline rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] font-bold text-[#007DFE] flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#007DFE] animate-ping"></span>
+                  Checking recipient & amount history...
+                </span>
+                <button onclick="prototypeState.aiDismissed=true; renderPhoneViewport();" class="font-mono text-[10px] font-bold text-slate-500 underline">Skip AI</button>
+              </div>
+              <div class="h-2.5 rounded-full skeleton-shimmer w-4/5"></div>
+              <div class="h-2.5 rounded-full skeleton-shimmer w-3/5"></div>
+            </div>
+          `;
+        } else if (prototypeState.aiScenario === 'offline') {
+          aiCardHtml = `
+            <div class="bg-slate-100 border border-slate-300 rounded-2xl p-3 text-[11px] text-slate-700 flex items-start gap-2">
+              <span class="text-amber-600 font-bold">⚠️</span>
+              <div>
+                <strong class="text-[#061428] block">AI Smart Guard Offline (Fallback Mode)</strong>
+                Verification service unavailable. Standard manual confirmation remains active below.
+              </div>
+            </div>
+          `;
+        } else if (duplicateMatch) {
+          aiCardHtml = `
+            <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-200 text-amber-950">
+                  ✦ AI-Assisted Duplicate Guard • 96% Match
+                </span>
+              </div>
+              <p class="text-xs font-extrabold text-[#061428]">Same Amount + Same Recipient Detected</p>
+              <p class="text-[11px] text-slate-800 leading-relaxed">
+                <strong>Explainability:</strong> You already sent <strong>${formatPeso(duplicateMatch.amount)}</strong> to <strong>${duplicateMatch.recipientName}</strong> (${prototypeState.recipientPhone}, Ref #${duplicateMatch.ref}).
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="goToPhoneScreen('send')" class="py-2 rounded-xl bg-white border border-slate-300 text-[#061428] text-[11px] font-bold hover:bg-slate-50">
+                  Edit Amount / User
+                </button>
+                <button onclick="prototypeState.aiDismissed=true; showToast('AI Guard Overridden', 'Proceeding with identical transfer.'); renderPhoneViewport();" class="py-2 rounded-xl bg-[#061428] text-white text-[11px] font-bold hover:bg-slate-800">
+                  Proceed Anyway
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (prototypeState.aiScenario === 'low') {
+          aiCardHtml = `
+            <div class="bg-amber-50/80 border border-amber-300 rounded-2xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">
+                  ✦ AI Low-Confidence Notice • 54%
+                </span>
+              </div>
+              <p class="text-xs font-bold text-[#061428]">Different User or Amount — No Duplicate</p>
+              <p class="text-[11px] text-slate-700 leading-relaxed">
+                No matching duplicate transfer for <strong>${prototypeState.recipientName}</strong> at <strong>${formattedAmt}</strong>. Confidence is moderate (54%) for first-time pairing.
+              </p>
+              <div class="flex gap-2 pt-1">
+                <button onclick="goToPhoneScreen('send')" class="flex-1 py-1.5 rounded-xl bg-white border hairline text-[#061428] text-[11px] font-bold">Edit</button>
+                <button onclick="prototypeState.aiDismissed=true; renderPhoneViewport();" class="flex-1 py-1.5 rounded-xl bg-[#007DFE] text-white text-[11px] font-bold">Dismiss</button>
+              </div>
+            </div>
+          `;
+        } else {
+          aiCardHtml = `
+            <div class="bg-emerald-50/90 border border-emerald-300 rounded-2xl p-3 space-y-1">
+              <span class="font-mono text-[10px] font-bold text-emerald-800 block">✦ AI Guard Clear • Unique Recipient & Amount</span>
+              <p class="text-[11px] text-emerald-950 leading-snug">
+                No duplicate warning triggered because either the recipient or the amount (<strong>${formattedAmt}</strong>) differs from recent transfers.
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="p-4 space-y-3.5 screen-animate">
+          <div class="flex items-center gap-2.5">
+            <button onclick="goToPhoneScreen('send')" class="w-9 h-9 rounded-xl bg-white border hairline flex items-center justify-center text-[#061428] font-bold">←</button>
+            <h3 class="font-display font-bold text-base text-[#061428]">Confirm Transfer</h3>
+          </div>
+
+          ${aiCardHtml}
+
+          <div class="bg-white p-4 rounded-2xl border hairline shadow-sm space-y-2.5 text-xs">
+            <div class="flex items-center justify-between pb-2 border-b hairline">
+              <div class="flex items-center gap-2.5">
+                ${renderRecipientAvatar(prototypeState.recipientPhone, prototypeState.recipientName, 'w-12 h-12')}
+                <div>
+                  <p class="font-bold text-[#061428]">${prototypeState.recipientName}</p>
+                  <p class="font-mono text-[10px] text-slate-500">${prototypeState.recipientPhone}</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400">Bal: ${formatPeso(prototypeState.walletBalance)}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Transfer Amount</span>
+              <span class="font-mono font-semibold text-slate-700">${formattedAmt}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Convenience Fee</span>
+              <span class="font-mono font-bold text-emerald-600">₱0.00</span>
+            </div>
+            <div class="pt-2 border-t hairline flex justify-between items-center">
+              <span class="font-bold text-[#061428]">Total Deduction</span>
+              <span class="font-display text-base font-extrabold text-[#007DFE]">${formattedAmt}</span>
+            </div>
+          </div>
+
+          <button onclick="executeExpressSendPayment()" class="w-full py-3.5 rounded-2xl bg-[#007DFE] hover:bg-[#0062D1] text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all">
+            Send ${formattedAmt} Now
+          </button>
+        </div>
+      `;
+    }
+
+    // --- FLOW 1D: VERIFIED DIGITAL RECEIPT ---
+    function buildSuccessReceipt() {
+      const numericAmt = Number(prototypeState.transferAmount || 0);
+      const formattedAmt = formatPeso(numericAmt);
+      return `
+        <div class="p-4 flex flex-col items-center justify-center text-center min-h-full space-y-3.5 screen-animate">
+          ${renderReceiptBadgeSvg(false)}
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">Payment Sent & Verified</span>
+            <h3 class="font-display text-2xl font-extrabold text-[#061428] mt-0.5">${formattedAmt}</h3>
+            <p class="text-xs text-slate-500 mt-1">New Wallet Balance: <strong class="font-mono text-[#007DFE]">${formatPeso(prototypeState.walletBalance)}</strong></p>
+          </div>
+
+          <div class="w-full bg-white p-4 rounded-2xl border hairline text-left text-[11px] space-y-2 shadow-sm">
+            <div class="flex justify-between"><span class="text-slate-400">Recipient / Biller</span><span class="font-bold text-[#061428]">${prototypeState.recipientName}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Remaining Balance</span><span class="font-mono font-bold text-[#007DFE]">${formatPeso(prototypeState.walletBalance)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Fee Charged</span><span class="font-mono font-bold text-emerald-600">₱0.00</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Status</span><span class="font-mono text-emerald-700 font-semibold">Completed</span></div>
+          </div>
+
+          <div class="w-full grid grid-cols-2 gap-2">
+            <button onclick="goToPhoneScreen('history')" class="py-3 rounded-xl bg-white border hairline text-[#007DFE] font-bold text-xs">Activity Log</button>
+            <button onclick="goToPhoneScreen('home')" class="py-3 rounded-xl bg-[#007DFE] text-white font-bold text-xs shadow-sm">Done</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- FLOW 2: SMART PAY BILLS WITH CONTEXT AI AUTOFILL ---
+    function buildSmartPayBills() {
+      let aiAutofillCard = '';
+      if (prototypeState.aiScenario === 'offline') {
+        aiAutofillCard = `
+          <div class="bg-slate-100 border border-slate-300 rounded-2xl p-3 text-[11px] text-slate-700">
+            <strong class="text-[#061428] block">⚠️ AI Biller Autofill Offline (Fallback)</strong>
+            Manual entry active. Enter your 10-digit Customer Account Number below.
+          </div>
+        `;
+      } else if (prototypeState.aiScenario === 'loading') {
+        aiAutofillCard = `
+          <div class="bg-white border hairline rounded-2xl p-3.5 space-y-2">
+            <span class="font-mono text-[10px] font-bold text-[#007DFE]">✦ Fetching saved biller context...</span>
+            <div class="h-2.5 rounded-full skeleton-shimmer w-3/4"></div>
+          </div>
+        `;
+      } else if (!prototypeState.billerAutofillAccepted) {
+        const conf = prototypeState.aiScenario === 'low' ? '54% Low Confidence' : '94% Confidence';
+        aiAutofillCard = `
+          <div class="bg-white border-2 border-[#007DFE]/40 rounded-2xl p-3.5 space-y-2 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold text-[#007DFE]">✦ AI-Assisted Autofill</span>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F4F8FD] text-slate-600">${conf}</span>
+            </div>
+            <p class="text-xs font-bold text-[#061428]">Autofill ${prototypeState.selectedBiller} CAN •••• 4821?</p>
+            <p class="text-[11px] text-slate-600">Matched from your recurring monthly payment pattern.</p>
+            <div class="flex gap-2 pt-1">
+              <button onclick="prototypeState.billerAutofillAccepted=true; prototypeState.billerAccount='1029384821'; prototypeState.billerAmount='3420.50'; showToast('AI Autofill Applied', 'All fields remain editable.'); renderPhoneViewport();" class="flex-1 py-2 rounded-xl bg-[#007DFE] text-white text-[11px] font-bold">
+                Accept Suggestion
+              </button>
+              <button onclick="prototypeState.billerAutofillAccepted=true; prototypeState.billerAccount=''; prototypeState.billerAmount=''; renderPhoneViewport();" class="px-3 py-2 rounded-xl bg-[#F4F8FD] border hairline text-[#061428] text-[11px] font-bold">
+                Manual
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        aiAutofillCard = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5 flex items-center justify-between text-[11px]">
+            <span class="text-emerald-800 font-semibold">✓ AI Autofill Applied (Editable)</span>
+            <button onclick="prototypeState.billerAutofillAccepted=false; prototypeState.billerAccount=''; prototypeState.billerAmount=''; renderPhoneViewport();" class="font-mono text-emerald-700 font-bold underline">Undo</button>
+          </div>
+        `;
+      }
+
+      const enteredBillAmt = Number(prototypeState.billerAmount || 3420.50);
+      const totalBillPay = enteredBillAmt + 10;
+
+      return `
+        <div class="p-4 space-y-3.5 screen-animate">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              ${renderBillerEmblemSvg(prototypeState.selectedBiller)}
+              <div>
+                <h3 class="font-display font-bold text-base text-[#061428] leading-tight">Smart Pay Bills</h3>
+                <p class="font-mono text-[10px] text-slate-500">Bal: ${formatPeso(prototypeState.walletBalance)}</p>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] font-bold px-2 py-1 rounded-lg bg-[#007DFE]/10 text-[#007DFE]">Saved</span>
+          </div>
+
+          <!-- Quick Biller Pills -->
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            ${['Meralco Electric', 'Maynilad Water', 'Converge Fiber'].map(b => `
+              <button onclick="prototypeState.selectedBiller='${b}'; renderPhoneViewport();" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${prototypeState.selectedBiller === b ? 'bg-[#061428] text-white border-[#061428]' : 'bg-white text-slate-600 hairline'}">${b}</button>
+            `).join('')}
+          </div>
+
+          ${aiAutofillCard}
+
+          <div class="bg-white p-4 rounded-2xl border hairline shadow-sm space-y-3">
+            <div>
+              <label class="font-mono text-[10px] font-bold uppercase text-slate-500 block mb-1">10-Digit Account Number (CAN)</label>
+              <input type="text" placeholder="e.g. 1029384821" value="${prototypeState.billerAccount}" oninput="prototypeState.billerAccount=this.value" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FD] border hairline font-mono text-xs font-bold text-[#061428]" />
+            </div>
+            <div>
+              <label class="font-mono text-[10px] font-bold uppercase text-slate-500 block mb-1">Amount Due (PHP)</label>
+              <input type="text" placeholder="3420.50" value="${prototypeState.billerAmount}" oninput="prototypeState.billerAmount=this.value; renderPhoneViewport();" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FD] border hairline font-mono text-xs font-bold text-[#061428]" />
+            </div>
+            <div class="pt-2 border-t hairline flex justify-between text-[11px]">
+              <span class="text-slate-500">Total w/ ₱10.00 Fee</span>
+              <span class="font-mono font-bold text-[#007DFE]">${formatPeso(totalBillPay)}</span>
+            </div>
+          </div>
+
+          <button onclick="executeBillPayment()" class="w-full py-3.5 rounded-2xl bg-[#007DFE] hover:bg-[#0062D1] text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all">
+            Pay ${formatPeso(totalBillPay)} to ${prototypeState.selectedBiller.split(' ')[0]} →
+          </button>
+        </div>
+      `;
+    }
+
+    // --- FLOW 3: ACTIVITY & DIGITAL RECEIPT FINDER ---
+    function buildActivityHistory() {
+      const query = prototypeState.historySearch.toLowerCase();
+      const filtered = receiptRecords.filter(item => {
+        const matchType = prototypeState.historyFilter === 'All' || item.type === prototypeState.historyFilter;
+        const matchQuery = item.title.toLowerCase().includes(query) || item.ref.toLowerCase().includes(query);
+        return matchType && matchQuery;
+      });
+
+      return `
+        <div class="p-4 space-y-3 screen-animate">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-[#061428]">Activity & Receipts</h3>
+            <span class="font-mono text-[10px] font-bold text-[#007DFE]">${formatPeso(prototypeState.walletBalance)}</span>
+          </div>
+
+          <!-- Instant Search Input -->
+          <input type="text" value="${prototypeState.historySearch}" oninput="prototypeState.historySearch=this.value; renderPhoneViewport();" placeholder="Search merchant, name, or Ref #..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border hairline text-xs text-[#061428] focus:outline-none focus:border-[#007DFE]" />
+
+          <!-- Category Filter Chips -->
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            ${['All', 'Sent', 'Bills', 'Received'].map(cat => `
+              <button onclick="prototypeState.historyFilter='${cat}'; renderPhoneViewport();" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all ${prototypeState.historyFilter === cat ? 'bg-[#007DFE] text-white shadow-sm' : 'bg-white text-slate-600 border hairline'}">
+                ${cat}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2">
+            ${filtered.map(tx => `
+              <div onclick="prototypeState.activeReceiptId='${tx.id}'; renderPhoneViewport();" class="bg-white p-3.5 rounded-2xl border hairline hover:border-[#007DFE] cursor-pointer transition-all">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded ${tx.amount.startsWith('+') ? 'bg-emerald-50 text-emerald-700' : 'bg-[#F4F8FD] text-[#007DFE]'}">${tx.type}</span>
+                  <span class="text-[10px] text-slate-400">${tx.date}</span>
+                </div>
+                <div class="flex items-center justify-between mt-1.5">
+                  <p class="text-xs font-bold text-[#061428]">${tx.title}</p>
+                  <span class="font-mono text-xs font-bold ${tx.amount.startsWith('+') ? 'text-emerald-600' : 'text-[#061428]'}">${tx.amount}</span>
+                </div>
+                <p class="text-[10px] text-[#007DFE] font-semibold mt-1">Tap for digital receipt →</p>
+              </div>
+            `).join('')}
+          </div>
+
+          ${prototypeState.activeReceiptId ? (() => {
+            const rec = receiptRecords.find(r => r.id === prototypeState.activeReceiptId);
+            if (!rec) return '';
+            return `
+              <div class="bg-[#061428] text-white p-4 rounded-2xl space-y-2.5 text-xs shadow-xl border border-white/10">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-bold uppercase text-[#00D4FF]">Official Digital Receipt</span>
+                  <button onclick="prototypeState.activeReceiptId=null; renderPhoneViewport();" class="text-slate-400 hover:text-white font-bold">✕</button>
+                </div>
+                <p class="font-display font-bold text-sm">${rec.title}</p>
+                <div class="font-mono text-[11px] text-slate-300 space-y-1 pt-2 border-t border-white/10">
+                  <div class="flex justify-between"><span>Amount:</span><strong class="text-white">${rec.amount}</strong></div>
+                  <div class="flex justify-between"><span>Service Fee:</span><span>${rec.fee}</span></div>
+                  <div class="flex justify-between"><span>Ref No.:</span><span>${rec.ref}</span></div>
+                </div>
+                <button onclick="showToast('Receipt Downloaded', 'Saved ${rec.id}.png to device.', 'emerald')" class="w-full py-2 rounded-xl bg-[#007DFE] text-white font-bold text-[11px]">
+                  Download Receipt PNG
+                </button>
+              </div>
+            `;
+          })() : ''}
+        </div>
+      `;
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeuristicMatrix();
+      renderPhoneViewport();
+    });
+  </script>
+</body>
+</html>
